@@ -1,0 +1,1550 @@
+<!DOCTYPE html>
+<html lang="tr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ERDOĞDU EMLAK | Tekirdağ Merkez Gayrimenkul & Yatırım Danışmanlığı</title>
+    <meta name="description" content="Tekirdağ Merkez'de güvenilir emlak ve gayrimenkul danışmanlığı. 35+ aktif gerçek portföy: satılık, kiralık daire, konut, arsa ve tarla ilanları. 4,6 Google Puanı (101 Yorum).">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        serif: ['"Playfair Display"', 'serif'],
+                    },
+                    colors: {
+                        brand: {
+                            navy: '#0A0F1F',
+                            slate: '#131B33',
+                            gold: '#D4B26F',
+                            amber: '#E0C07A',
+                            goldLight: '#F0DFB8',
+                            bg: '#F4F6FA'
+                        }
+                    },
+                    boxShadow: {
+                        'soft': '0 12px 45px -12px rgba(10, 15, 31, 0.08)',
+                        'card': '0 24px 60px -15px rgba(10, 15, 31, 0.16)',
+                        'gold': '0 12px 30px -6px rgba(212, 178, 111, 0.45)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Glassmorphism Navbar */
+        .navbar-glass {
+            background: rgba(10, 15, 31, 0.78);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .navbar-scrolled {
+            background: rgba(10, 15, 31, 0.94);
+            box-shadow: 0 12px 35px -10px rgba(0, 0, 0, 0.45);
+        }
+
+        /* Hero Overlay Gradient */
+        .hero-gradient {
+            background: linear-gradient(135deg, rgba(10, 15, 31, 0.96) 0%, rgba(19, 27, 51, 0.84) 50%, rgba(10, 15, 31, 0.72) 100%);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #EEF1F6;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, #D4B26F, #B8934E);
+            border-radius: 6px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #E0C07A;
+        }
+
+        /* Modern Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(18px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in {
+            animation: fadeIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        @keyframes floatSlow {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(24px, -20px) scale(1.06); }
+        }
+        .animate-float-slow {
+            animation: floatSlow 9s ease-in-out infinite;
+        }
+
+        .btn-shimmer {
+            background-size: 200% 100%;
+            transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .btn-shimmer:hover {
+            background-position: right center;
+            box-shadow: 0 16px 34px -6px rgba(212, 178, 111, 0.55);
+            transform: translateY(-2px);
+        }
+
+        /* Bölümler her zaman görünür olsun */
+        .reveal {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="bg-brand-bg text-slate-800 antialiased pb-20 md:pb-0 selection:bg-brand-gold selection:text-brand-navy">
+
+    <!-- ==================== 1. ÜST MENÜ (NAVBAR) ==================== -->
+    <header id="navbar" class="fixed top-0 left-0 right-0 z-40 navbar-glass transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+
+                <!-- Logo -->
+                <a href="#anasayfa" class="flex items-center space-x-3 group">
+                    <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-brand-gold to-brand-amber flex items-center justify-center shadow-gold group-hover:scale-105 transition-transform duration-300">
+                        <i class="fa-solid fa-building-columns text-brand-navy text-xl"></i>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="font-serif font-bold text-xl sm:text-2xl tracking-wide text-white leading-none">
+                            ERDOĞDU <span class="text-brand-gold">EMLAK</span>
+                        </span>
+                        <span class="text-[10px] tracking-[0.22em] text-slate-300 uppercase mt-1 font-medium">
+                            Tekirdağ Gayrimenkul
+                        </span>
+                    </div>
+                </a>
+
+                <!-- Masaüstü Linkler -->
+                <nav class="hidden lg:flex items-center space-x-7">
+                    <a href="#anasayfa" class="text-sm font-medium text-white hover:text-brand-gold transition-colors">Ana Sayfa</a>
+                    <a href="#vitrin" class="text-sm font-medium text-slate-300 hover:text-brand-gold transition-colors">Vitrin</a>
+                    <a href="#portfoy" class="text-sm font-medium text-slate-300 hover:text-brand-gold transition-colors">Tüm İlanlar</a>
+                    <a href="#degerlendirme" class="text-sm font-medium text-slate-300 hover:text-brand-gold transition-colors">Evinizi Satalım</a>
+                    <a href="#iletisim" class="text-sm font-medium text-slate-300 hover:text-brand-gold transition-colors">İletişim</a>
+                </nav>
+
+                <!-- Sağ Butonlar -->
+                <div class="flex items-center space-x-2.5">
+                    <a href="tel:+905376473681" class="hidden xl:inline-flex items-center space-x-2 bg-gradient-to-r from-brand-gold to-brand-amber hover:from-brand-goldLight hover:to-brand-gold text-brand-navy font-bold text-sm px-5 py-2.5 rounded-full shadow-gold transition-all duration-300 hover:-translate-y-0.5">
+                        <i class="fa-solid fa-phone-volume"></i>
+                        <span>0537 647 36 81</span>
+                    </a>
+
+                    <button id="mobile-menu-btn" aria-label="Menüyü Aç" class="lg:hidden p-2.5 rounded-xl bg-white/10 text-white hover:bg-white/20 transition-colors">
+                        <i class="fa-solid fa-bars text-xl" id="menu-icon"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobil Açılır Menü -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-brand-navy/98 border-t border-white/10 px-4 pt-3 pb-6 space-y-2 backdrop-blur-xl">
+            <a href="#anasayfa" class="mobile-link block px-4 py-3 rounded-xl text-white font-medium hover:bg-white/10">Ana Sayfa</a>
+            <a href="#vitrin" class="mobile-link block px-4 py-3 rounded-xl text-slate-300 font-medium hover:bg-white/10 hover:text-white">Vitrin İlanları</a>
+            <a href="#portfoy" class="mobile-link block px-4 py-3 rounded-xl text-slate-300 font-medium hover:bg-white/10 hover:text-white">Tüm İlanlar</a>
+            <a href="#degerlendirme" class="mobile-link block px-4 py-3 rounded-xl text-slate-300 font-medium hover:bg-white/10 hover:text-white">Evinizi Satalım</a>
+            <a href="#iletisim" class="mobile-link block px-4 py-3 rounded-xl text-slate-300 font-medium hover:bg-white/10 hover:text-white">İletişim & Harita</a>
+        </div>
+    </header>
+
+    <!-- ==================== 2. HERO BÖLÜMÜ ==================== -->
+    <section id="anasayfa" class="relative min-h-[86vh] flex items-center pt-28 pb-24 overflow-hidden bg-brand-navy">
+        <img 
+            src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1920&q=80" 
+            alt="Tekirdağ Lüks Gayrimenkul" 
+            onerror="this.src='https://placehold.co/1920x1080/0B132B/C8A96B?text=ERDOGDU+EMLAK'"
+            class="absolute inset-0 w-full h-full object-cover opacity-40 scale-105"
+        >
+        <div class="hero-gradient absolute inset-0"></div>
+
+        <div class="absolute top-1/4 -left-24 w-96 h-96 bg-brand-gold/20 rounded-full blur-[130px] pointer-events-none animate-float-slow"></div>
+        <div class="absolute bottom-10 -right-24 w-96 h-96 bg-amber-400/15 rounded-full blur-[130px] pointer-events-none animate-float-slow" style="animation-delay: -4s;"></div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+            <div class="max-w-3xl">
+                <!-- Güven Rozetleri -->
+                <div class="flex flex-wrap items-center gap-3 mb-7 animate-fade-in">
+                    <div class="inline-flex items-center space-x-2 bg-white/10 backdrop-blur-md border border-white/15 px-4 py-2 rounded-full">
+                        <div class="flex items-center text-brand-amber text-xs">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star-half-stroke"></i>
+                        </div>
+                        <span class="text-white text-xs sm:text-sm font-bold">4,6 Google Puanı</span>
+                        <span class="text-slate-300 text-xs sm:text-sm">(101 Yorum)</span>
+                    </div>
+
+                    <div class="inline-flex items-center space-x-2 bg-brand-gold/20 backdrop-blur-md border border-brand-gold/40 px-4 py-2 rounded-full">
+                        <span class="w-2 h-2 rounded-full bg-brand-gold animate-pulse"></span>
+                        <span id="hero-count-badge" class="text-brand-goldLight text-xs sm:text-sm font-bold">35+ Aktif Portföy</span>
+                    </div>
+                </div>
+
+                <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold text-white leading-[1.15] mb-6">
+                    Tekirdağ'da Güvenin ve Prestijin <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-goldLight via-brand-gold to-brand-amber">Gayrimenkul Adresi</span>
+                </h1>
+
+                <p class="text-slate-300 text-base sm:text-lg lg:text-xl leading-relaxed mb-10 max-w-2xl">
+                    Hükümet Caddesi'ndeki merkez ofisimizle Süleymanpaşa ve Malkara'da satılık, kiralık daire, müstakil konut, arsa ve yüksek verimli tarla yatırımlarınızda yanınızdayız.
+                </p>
+
+                <!-- Hızlı Aksiyon & Filtre Yönlendirme -->
+                <div class="flex flex-wrap items-center gap-3.5">
+                    <a href="#portfoy" class="btn-shimmer inline-flex items-center space-x-2.5 bg-gradient-to-r from-brand-gold via-brand-amber to-brand-goldLight text-brand-navy font-bold px-7 py-4 rounded-xl shadow-gold">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <span>Tüm İlanları İncele</span>
+                    </a>
+                    <button onclick="quickFilter('Satılık')" class="inline-flex items-center space-x-2 bg-white/10 hover:bg-white/20 border border-white/20 text-white font-semibold px-6 py-4 rounded-xl backdrop-blur-md transition-all">
+                        <span>Satılıklar</span>
+                    </button>
+                    <button onclick="quickFilter('Kiralık')" class="inline-flex items-center space-x-2 bg-white/10 hover:bg-white/20 border border-white/20 text-white font-semibold px-6 py-4 rounded-xl backdrop-blur-md transition-all">
+                        <span>Kiralıklar</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 3. İSTATİSTİK ŞERİDİ ==================== -->
+    <section class="relative z-20 -mt-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="bg-white rounded-3xl shadow-card border border-slate-100 grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 lg:divide-x divide-slate-100 overflow-hidden">
+            <div class="p-6 sm:p-7 flex items-center space-x-4 hover:bg-slate-50/80 transition-colors">
+                <div class="w-12 h-12 rounded-2xl bg-brand-navy text-brand-gold flex items-center justify-center flex-shrink-0">
+                    <i class="fa-solid fa-house-chimney text-xl"></i>
+                </div>
+                <div>
+                    <div id="stat-total" class="text-2xl sm:text-3xl font-extrabold text-brand-navy">35</div>
+                    <div class="text-xs sm:text-sm font-medium text-slate-500">Kayıtlı İlan</div>
+                </div>
+            </div>
+
+            <div class="p-6 sm:p-7 flex items-center space-x-4 hover:bg-slate-50/80 transition-colors">
+                <div class="w-12 h-12 rounded-2xl bg-amber-50 text-brand-amber flex items-center justify-center flex-shrink-0">
+                    <i class="fa-solid fa-crown text-xl"></i>
+                </div>
+                <div>
+                    <div id="stat-showcase" class="text-2xl sm:text-3xl font-extrabold text-brand-navy">7</div>
+                    <div class="text-xs sm:text-sm font-medium text-slate-500">Vitrin İlanı</div>
+                </div>
+            </div>
+
+            <div class="p-6 sm:p-7 flex items-center space-x-4 hover:bg-slate-50/80 transition-colors">
+                <div class="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-700 flex items-center justify-center flex-shrink-0">
+                    <i class="fa-solid fa-star text-xl"></i>
+                </div>
+                <div>
+                    <div class="text-2xl sm:text-3xl font-extrabold text-brand-navy">4,6<span class="text-brand-amber text-xl">★</span></div>
+                    <div class="text-xs sm:text-sm font-medium text-slate-500">101 Google Yorumu</div>
+                </div>
+            </div>
+
+            <div class="p-6 sm:p-7 flex items-center space-x-4 hover:bg-slate-50/80 transition-colors">
+                <div class="w-12 h-12 rounded-2xl bg-slate-100 text-brand-navy flex items-center justify-center flex-shrink-0">
+                    <i class="fa-solid fa-location-dot text-xl"></i>
+                </div>
+                <div>
+                    <div class="text-base sm:text-lg font-extrabold text-brand-navy leading-tight">Hükümet Cad.</div>
+                    <div class="text-xs sm:text-sm font-medium text-slate-500">Tekirdağ Merkez</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 4. ÖNE ÇIKAN VİTRİN İLANLARI ==================== -->
+    <section id="vitrin" class="pt-24 pb-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
+            <div>
+                <div class="inline-flex items-center space-x-2 text-xs font-bold uppercase tracking-[0.2em] text-brand-amber bg-amber-50 border border-brand-gold/30 px-3.5 py-1.5 rounded-full mb-3">
+                    <i class="fa-solid fa-crown"></i>
+                    <span>Özel Seçki</span>
+                </div>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-brand-navy">Öne Çıkan Vitrin İlanları</h2>
+                <p class="text-slate-500 mt-2">Yüksek yatırım değeri ve merkezi konumlarıyla seçilmiş vitrin portföyümüz.</p>
+            </div>
+            <a href="#portfoy" class="inline-flex items-center space-x-2 text-sm font-bold text-brand-navy hover:text-brand-gold transition-colors">
+                <span>Tüm Portföyü Gör</span>
+                <i class="fa-solid fa-arrow-right"></i>
+            </a>
+        </div>
+
+        <div id="vitrin-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+            <!-- JS ile doldurulur -->
+        </div>
+    </section>
+
+    <!-- ==================== 5. TÜM İLANLAR & CANLI FİLTRELEME ==================== -->
+    <section id="portfoy" class="py-20 bg-white border-y border-slate-200/70">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
+                <div>
+                    <span class="inline-block text-xs font-bold uppercase tracking-[0.2em] text-brand-gold mb-2">Güncel Portföy</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-brand-navy">Tüm İlanlar</h2>
+                    <p class="text-slate-500 mt-2">Arama, tür, kategori, ilçe ve sıralama seçenekleriyle aradığınız gayrimenkulü anında bulun.</p>
+                </div>
+                <div class="text-sm font-semibold text-slate-600 bg-slate-100 px-4 py-2 rounded-xl border border-slate-200">
+                    Gösterilen: <span id="visible-count" class="text-brand-navy font-extrabold">35</span> ilan
+                </div>
+            </div>
+
+            <!-- Filtre Paneli -->
+            <div class="bg-brand-bg p-5 sm:p-6 rounded-3xl border border-slate-200/80 shadow-soft mb-10">
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3.5">
+                    <!-- Arama -->
+                    <div class="sm:col-span-2 lg:col-span-4 relative">
+                        <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"></i>
+                        <input type="text" id="search-input" placeholder="Başlık, mahalle veya ilçe ara..." class="w-full pl-11 pr-4 py-3 rounded-xl bg-white border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-brand-gold">
+                    </div>
+
+                    <!-- Tür (Satılık / Kiralık) -->
+                    <div class="lg:col-span-2 relative">
+                        <select id="type-filter" class="w-full px-4 py-3 rounded-xl bg-white border border-slate-200 text-sm font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-brand-gold appearance-none cursor-pointer">
+                            <option value="all">Tür: Tümü</option>
+                            <option value="Satılık">Satılık</option>
+                            <option value="Kiralık">Kiralık</option>
+                        </select>
+                        <i class="fa-solid fa-chevron-down absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs pointer-events-none"></i>
+                    </div>
+
+                    <!-- Kategori -->
+                    <div class="lg:col-span-2 relative">
+                        <select id="category-filter" class="w-full px-4 py-3 rounded-xl bg-white border border-slate-200 text-sm font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-brand-gold appearance-none cursor-pointer">
+                            <option value="all">Kategori: Tümü</option>
+                            <option value="Daire">Daire</option>
+                            <option value="Konut">Konut</option>
+                            <option value="Arsa">Arsa</option>
+                            <option value="Tarla">Tarla</option>
+                        </select>
+                        <i class="fa-solid fa-chevron-down absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs pointer-events-none"></i>
+                    </div>
+
+                    <!-- İlçe -->
+                    <div class="lg:col-span-2 relative">
+                        <select id="district-filter" class="w-full px-4 py-3 rounded-xl bg-white border border-slate-200 text-sm font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-brand-gold appearance-none cursor-pointer">
+                            <option value="all">İlçe: Tümü</option>
+                            <option value="Süleymanpaşa">Süleymanpaşa</option>
+                            <option value="Malkara">Malkara</option>
+                        </select>
+                        <i class="fa-solid fa-chevron-down absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs pointer-events-none"></i>
+                    </div>
+
+                    <!-- Sıralama -->
+                    <div class="lg:col-span-2 relative">
+                        <select id="sort-select" class="w-full px-4 py-3 rounded-xl bg-white border border-slate-200 text-sm font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-brand-gold appearance-none cursor-pointer">
+                            <option value="newest">En Yeni</option>
+                            <option value="price-asc">Fiyat: Düşük → Yüksek</option>
+                            <option value="price-desc">Fiyat: Yüksek → Düşük</option>
+                        </select>
+                        <i class="fa-solid fa-chevron-down absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs pointer-events-none"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- İlan Kartları Grid -->
+            <div id="listings-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+                <!-- JS ile doldurulur -->
+            </div>
+
+            <!-- Sonuç Yok -->
+            <div id="no-results" class="hidden text-center py-16 bg-brand-bg rounded-3xl border border-slate-200">
+                <i class="fa-solid fa-house-circle-xmark text-4xl text-slate-300 mb-3"></i>
+                <h3 class="text-lg font-bold text-brand-navy mb-1">Aradığınız kritere uygun ilan bulunamadı</h3>
+                <p class="text-slate-500 text-sm mb-5">Filtreleri temizleyerek tüm portföyü tekrar görüntüleyebilirsiniz.</p>
+                <button id="reset-filters-btn" class="px-6 py-2.5 bg-brand-navy text-white text-sm font-bold rounded-xl hover:bg-brand-slate transition-colors">
+                    Filtreleri Temizle
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 6. GAYRİMENKULÜNÜZÜ DEĞERLENDİRELİM FORMU ==================== -->
+    <section id="degerlendirme" class="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="bg-gradient-to-br from-brand-navy via-brand-slate to-brand-navy rounded-[2.5rem] p-8 sm:p-12 lg:p-16 shadow-card relative overflow-hidden">
+            <div class="absolute -top-24 -right-24 w-96 h-96 bg-brand-gold/15 rounded-full blur-[100px] pointer-events-none"></div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center relative z-10">
+                <div class="lg:col-span-5 text-white space-y-5">
+                    <span class="inline-flex items-center space-x-2 text-xs font-bold uppercase tracking-[0.2em] text-brand-gold bg-white/10 px-3.5 py-1.5 rounded-full">
+                        <i class="fa-solid fa-handshake"></i>
+                        <span>Ücretsiz Danışmanlık</span>
+                    </span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold leading-tight">
+                        Gayrimenkulünüzü Değerlendirelim
+                    </h2>
+                    <p class="text-slate-300 leading-relaxed">
+                        Evinizi, arsanızı veya tarlanızı Tekirdağ'da en doğru fiyat ve en kısa sürede satmak/kiralamak için bilgilerinizi bırakın. Ekibimiz ücretsiz ekspertiz ile size ulaşsın.
+                    </p>
+                    <ul class="space-y-3 text-sm text-slate-200 pt-2">
+                        <li class="flex items-center space-x-3"><i class="fa-solid fa-circle-check text-brand-gold"></i><span>Bölgesel güncel piyasa analizi</span></li>
+                        <li class="flex items-center space-x-3"><i class="fa-solid fa-circle-check text-brand-gold"></i><span>Geniş alıcı ve yatırımcı ağı</span></li>
+                        <li class="flex items-center space-x-3"><i class="fa-solid fa-circle-check text-brand-gold"></i><span>Tapu ve satış sürecinde tam şeffaflık</span></li>
+                    </ul>
+                </div>
+
+                <div class="lg:col-span-7 bg-white rounded-3xl p-6 sm:p-8 shadow-2xl">
+                    <form id="valuation-form" class="space-y-4">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1.5">Adınız Soyadınız</label>
+                                <input type="text" id="val-name" required placeholder="Örn: Ahmet Yılmaz" class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-brand-gold">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1.5">Telefon Numaranız</label>
+                                <input type="tel" id="val-phone" required placeholder="05XX XXX XX XX" class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-brand-gold">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1.5">Mülk Türü</label>
+                                <select id="val-type" class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-brand-gold">
+                                    <option value="Daire">Daire</option>
+                                    <option value="Konut">Konut / Müstakil Ev</option>
+                                    <option value="Arsa">Arsa / Parsel</option>
+                                    <option value="Tarla">Tarla / Arazi</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1.5">Konum (Mahalle / İlçe)</label>
+                                <input type="text" id="val-location" required placeholder="Örn: Çınarlı Mah., Süleymanpaşa" class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-brand-gold">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1.5">Kısa Not (m², oda, fiyat beklentisi vb.)</label>
+                            <textarea id="val-note" rows="3" placeholder="Mülkünüz hakkında kısa bilgi yazabilirsiniz..." class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-brand-gold resize-none"></textarea>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+                            <button type="submit" class="w-full bg-gradient-to-r from-brand-gold to-brand-amber hover:from-brand-goldLight hover:to-brand-gold text-brand-navy font-bold py-3.5 rounded-xl shadow-gold transition-all">
+                                Talep Oluştur
+                            </button>
+                            <button type="button" id="val-whatsapp-btn" class="w-full inline-flex items-center justify-center space-x-2 bg-emerald-500 hover:bg-emerald-600 text-white font-bold py-3.5 rounded-xl transition-all">
+                                <i class="fa-brands fa-whatsapp text-lg"></i>
+                                <span>WhatsApp ile Gönder</span>
+                            </button>
+                        </div>
+                    </form>
+
+                    <div id="val-success" class="hidden mt-4 p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-sm flex items-start space-x-2.5">
+                        <i class="fa-solid fa-circle-check text-emerald-600 mt-0.5 text-lg"></i>
+                        <span>Talebiniz alındı! Ekibimiz en kısa sürede sizi arayacaktır.</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 7. ETKİLEŞİMLİ HARİTA & İLETİŞİM ==================== -->
+    <section id="iletisim" class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+            <span class="inline-block text-xs font-bold uppercase tracking-[0.2em] text-brand-gold mb-2">İletişim & Konum</span>
+            <h2 class="font-serif text-3xl sm:text-4xl font-bold text-brand-navy">Ofisimize Bekleriz</h2>
+            <p class="text-slate-500 mt-2">Tekirdağ Merkez Hükümet Caddesi'ndeki ofisimizi ziyaret edebilir veya tek tıkla yol tarifi alabilirsiniz.</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+            <div class="lg:col-span-5 bg-white rounded-3xl p-7 sm:p-9 shadow-soft border border-slate-100 flex flex-col justify-between space-y-6">
+                <div class="space-y-5">
+                    <div class="flex items-start space-x-4">
+                        <div class="w-12 h-12 rounded-2xl bg-brand-navy text-brand-gold flex items-center justify-center flex-shrink-0">
+                            <i class="fa-solid fa-location-dot text-lg"></i>
+                        </div>
+                        <div>
+                            <div class="text-xs font-bold uppercase tracking-wider text-slate-400">Adres</div>
+                            <div class="font-semibold text-brand-navy mt-1 leading-snug">
+                                Hükümet Caddesi No:154, İÇ KAPI No:60,<br>59200 Tekirdağ Merkez / Tekirdağ
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start space-x-4">
+                        <div class="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center flex-shrink-0">
+                            <i class="fa-solid fa-phone text-lg"></i>
+                        </div>
+                        <div>
+                            <div class="text-xs font-bold uppercase tracking-wider text-slate-400">Telefon & WhatsApp</div>
+                            <a href="tel:+905376473681" class="text-xl font-extrabold text-brand-navy hover:text-brand-gold transition-colors block mt-0.5">
+                                0537 647 36 81
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="pt-4 border-t border-slate-100">
+                        <div class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3 flex items-center gap-2">
+                            <i class="fa-regular fa-clock text-brand-gold"></i> Çalışma Saatleri
+                        </div>
+                        <div class="space-y-2 text-sm">
+                            <div class="flex justify-between py-1.5 border-b border-slate-100">
+                                <span class="text-slate-600">Pazartesi – Cumartesi</span>
+                                <span class="font-bold text-brand-navy">08:45 – 20:00</span>
+                            </div>
+                            <div class="flex justify-between py-1.5">
+                                <span class="text-slate-600">Pazar</span>
+                                <span class="font-bold text-rose-500">Kapalı</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-3 pt-2">
+                    <a href="https://www.google.com/maps/search/?api=1&query=H%C3%BCk%C3%BCmet+Caddesi+No:154+Tekirda%C4%9F+Merkez" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center space-x-2 bg-brand-navy hover:bg-brand-slate text-white font-bold py-3.5 rounded-xl text-sm transition-colors">
+                        <i class="fa-solid fa-diamond-turn-right text-brand-gold"></i>
+                        <span>Yol Tarifi Al</span>
+                    </a>
+                    <a href="https://wa.me/905376473681" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center space-x-2 bg-emerald-500 hover:bg-emerald-600 text-white font-bold py-3.5 rounded-xl text-sm transition-colors">
+                        <i class="fa-brands fa-whatsapp text-lg"></i>
+                        <span>WhatsApp</span>
+                    </a>
+                </div>
+            </div>
+
+            <div class="lg:col-span-7 bg-white rounded-3xl overflow-hidden shadow-soft border border-slate-100 min-h-[380px]">
+                <iframe 
+                    title="ERDOĞDU EMLAK Konum Haritası"
+                    src="https://maps.google.com/maps?q=H%C3%BCk%C3%BCmet%20Caddesi%20No%3A154%20Tekirda%C4%9F%20Merkez&t=&z=16&ie=UTF8&iwloc=&output=embed"
+                    class="w-full h-full min-h-[380px] border-0"
+                    loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade"
+                ></iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 8. FOOTER ==================== -->
+    <footer class="bg-brand-navy text-slate-400 py-10 mt-10 border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center space-x-2.5">
+                <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-brand-gold to-brand-amber flex items-center justify-center">
+                    <i class="fa-solid fa-building-columns text-brand-navy text-sm"></i>
+                </div>
+                <span class="font-serif font-bold text-white tracking-wide">ERDOĞDU <span class="text-brand-gold">EMLAK</span></span>
+            </div>
+            <p class="text-xs sm:text-sm text-center sm:text-right">
+                © 2026 Erdoğdu Emlak Tekirdağ Merkez • Tüm hakları saklıdır.
+            </p>
+        </div>
+    </footer>
+
+    <!-- Mobil Sabit Alt Aksiyon Çubuğu -->
+    <div class="fixed bottom-0 left-0 right-0 z-30 md:hidden bg-brand-navy/95 backdrop-blur-lg border-t border-white/10 px-3 py-2.5 grid grid-cols-3 gap-2">
+        <a href="#portfoy" class="flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-200 text-[11px] font-bold">
+            <i class="fa-solid fa-magnifying-glass text-brand-gold text-base mb-0.5"></i>
+            İlanlar
+        </a>
+        <a href="https://wa.me/905376473681" target="_blank" rel="noopener noreferrer" class="flex flex-col items-center justify-center py-1.5 rounded-xl bg-emerald-500 text-white text-[11px] font-bold shadow">
+            <i class="fa-brands fa-whatsapp text-base mb-0.5"></i>
+            WhatsApp
+        </a>
+        <a href="tel:+905376473681" class="flex flex-col items-center justify-center py-1.5 rounded-xl bg-brand-gold text-brand-navy text-[11px] font-bold shadow">
+            <i class="fa-solid fa-phone-volume text-base mb-0.5"></i>
+            Hemen Ara
+        </a>
+    </div>
+
+    <!-- ==================== 10. İLAN DETAY MODALI ==================== -->
+    <div id="property-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-2 sm:p-4 lg:p-6 bg-brand-navy/90 backdrop-blur-md">
+        <div class="bg-white rounded-[2rem] max-w-6xl w-full max-h-[94vh] overflow-y-auto lg:overflow-hidden shadow-2xl border border-white/10 relative animate-fade-in flex flex-col lg:grid lg:grid-cols-12">
+            
+            <button id="close-modal-btn" type="button" aria-label="Kapat" class="fixed sm:absolute top-4 right-4 z-30 w-11 h-11 rounded-full bg-brand-navy/90 hover:bg-brand-gold text-white hover:text-brand-navy flex items-center justify-center shadow-xl border border-white/15 transition-all duration-300">
+                <i class="fa-solid fa-xmark text-xl"></i>
+            </button>
+
+            <div class="lg:col-span-7 xl:col-span-8 bg-[#070D1F] flex flex-col justify-between relative min-h-[320px] sm:min-h-[420px] lg:min-h-[620px]">
+                <div class="relative flex-1 flex items-center justify-center overflow-hidden bg-[#070D1F]">
+                    <img id="modal-image" src="" alt="" class="w-full h-full max-h-[58vh] lg:max-h-[76vh] object-contain sm:object-cover transition-all duration-300">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-black/25 pointer-events-none"></div>
+
+                    <button id="gallery-prev-btn" type="button" aria-label="Önceki Fotoğraf" class="hidden absolute left-4 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-black/50 hover:bg-brand-gold text-white hover:text-brand-navy backdrop-blur-md flex items-center justify-center shadow-2xl border border-white/20 transition-all hover:scale-110">
+                        <i class="fa-solid fa-chevron-left text-lg"></i>
+                    </button>
+                    <button id="gallery-next-btn" type="button" aria-label="Sonraki Fotoğraf" class="hidden absolute right-4 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-black/50 hover:bg-brand-gold text-white hover:text-brand-navy backdrop-blur-md flex items-center justify-center shadow-2xl border border-white/20 transition-all hover:scale-110">
+                        <i class="fa-solid fa-chevron-right text-lg"></i>
+                    </button>
+
+                    <div class="absolute top-4 left-4 flex flex-wrap gap-2 pointer-events-none">
+                        <span id="modal-vitrin" class="hidden px-3.5 py-1.5 rounded-full text-xs font-extrabold bg-gradient-to-r from-brand-gold to-brand-amber text-brand-navy shadow-lg">
+                            <i class="fa-solid fa-crown mr-1"></i> VİTRİN
+                        </span>
+                        <span id="modal-status-badge" class="hidden px-3.5 py-1.5 rounded-full text-xs font-extrabold bg-rose-600 text-white shadow-lg"></span>
+                        <span id="modal-type-cat" class="px-3.5 py-1.5 rounded-full text-xs font-bold bg-white/95 text-brand-navy shadow-lg"></span>
+                    </div>
+
+                    <div id="gallery-counter" class="hidden absolute bottom-4 left-4 bg-black/65 backdrop-blur-md text-white text-xs font-bold px-3.5 py-2 rounded-full border border-white/15 flex items-center gap-2">
+                        <i class="fa-solid fa-images text-brand-gold"></i>
+                        <span id="gallery-counter-text">1 / 1</span>
+                    </div>
+                </div>
+
+                <div id="gallery-thumbs" class="hidden bg-[#0B132B] px-4 py-3.5 border-t border-white/10 flex items-center gap-3 overflow-x-auto"></div>
+            </div>
+
+            <div class="lg:col-span-5 xl:col-span-4 bg-white p-6 sm:p-8 flex flex-col justify-between lg:overflow-y-auto lg:max-h-[94vh]">
+                <div class="space-y-5">
+                    <div class="bg-gradient-to-br from-brand-navy to-brand-slate rounded-2xl p-5 text-white shadow-lg">
+                        <div class="text-[11px] font-bold uppercase tracking-[0.18em] text-brand-gold mb-1">Satış / Kira Fiyatı</div>
+                        <div id="modal-price" class="text-2xl sm:text-3xl font-extrabold tracking-tight"></div>
+                    </div>
+
+                    <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-semibold text-slate-500 pb-4 border-b border-slate-100">
+                        <span id="modal-location" class="flex items-center gap-1.5 text-brand-gold font-bold text-sm"><i class="fa-solid fa-location-dot"></i> <span></span></span>
+                        <span id="modal-date" class="flex items-center gap-1.5 bg-slate-100 px-2.5 py-1 rounded-lg"><i class="fa-regular fa-calendar"></i> <span></span></span>
+                    </div>
+
+                    <h3 id="modal-title" class="font-serif text-xl sm:text-2xl font-bold text-brand-navy leading-snug"></h3>
+
+                    <div>
+                        <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2.5">İlan Özellikleri</div>
+                        <div id="modal-specs" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-2 gap-2.5"></div>
+                    </div>
+
+                    <div class="bg-slate-50 rounded-2xl p-4 border border-slate-100 text-xs sm:text-sm text-slate-600 leading-relaxed">
+                        <i class="fa-solid fa-shield-halved text-brand-gold mr-1.5"></i>
+                        Bu portföy <strong>ERDOĞDU EMLAK</strong> Tekirdağ Merkez güvencesiyle sunulmaktadır. Yerinde sunum ve detaylı bilgi için hemen iletişime geçebilirsiniz.
+                    </div>
+                </div>
+
+                <div class="space-y-2.5 pt-6 mt-6 border-t border-slate-100">
+                    <a id="modal-whatsapp-btn" href="#" target="_blank" rel="noopener noreferrer" class="w-full flex items-center justify-center space-x-2.5 bg-emerald-500 hover:bg-emerald-600 text-white font-bold py-4 rounded-xl shadow-lg transition-all hover:-translate-y-0.5">
+                        <i class="fa-brands fa-whatsapp text-xl"></i>
+                        <span>WhatsApp'tan Bilgi Al</span>
+                    </a>
+                    <a href="tel:+905376473681" class="w-full flex items-center justify-center space-x-2.5 bg-brand-navy hover:bg-brand-slate text-white font-bold py-4 rounded-xl shadow-lg transition-all hover:-translate-y-0.5">
+                        <i class="fa-solid fa-phone-volume text-brand-gold"></i>
+                        <span>0537 647 36 81</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== 11. YÖNETİM PANELİ (ADMIN MODAL) ==================== -->
+    <div id="admin-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-2 sm:p-4 bg-brand-navy/85 backdrop-blur-sm">
+        <div class="bg-slate-50 rounded-3xl max-w-6xl w-full max-h-[92vh] overflow-hidden flex flex-col shadow-2xl border border-slate-200 animate-fade-in">
+            
+            <div class="bg-brand-navy text-white px-6 py-4 flex items-center justify-between flex-wrap gap-3 flex-shrink-0">
+                <div class="flex items-center space-x-3">
+                    <div class="w-9 h-9 rounded-xl bg-brand-gold text-brand-navy flex items-center justify-center">
+                        <i class="fa-solid fa-sliders"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-serif font-bold text-lg leading-none">Yönetim Paneli</h3>
+                        <p class="text-[11px] text-slate-300 mt-1">İlanları ve sitenin renk/arka plan ayarlarını buradan yönetebilirsiniz.</p>
+                    </div>
+                </div>
+
+                <div class="flex items-center bg-white/10 p-1 rounded-xl">
+                    <button id="tab-listings-btn" type="button" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-brand-gold text-brand-navy transition-all">
+                        İlan Yönetimi
+                    </button>
+                    <button id="tab-theme-btn" type="button" class="px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-200 hover:text-white transition-all">
+                        Site Tasarımı & Renkler
+                    </button>
+                </div>
+
+                <div class="flex items-center space-x-2">
+                    <button id="export-backup-btn" type="button" class="inline-flex items-center gap-1.5 text-xs font-bold bg-emerald-500/20 hover:bg-emerald-600 text-emerald-200 hover:text-white border border-emerald-400/30 px-2.5 sm:px-3 py-2 rounded-xl transition-colors" title="Tüm ilan ve fotoğrafları bilgisayarına yedekle">
+                        <i class="fa-solid fa-download"></i> <span class="hidden sm:inline">Yedekle</span>
+                    </button>
+                    <label class="inline-flex items-center gap-1.5 text-xs font-bold bg-amber-500/20 hover:bg-brand-gold text-brand-goldLight hover:text-brand-navy border border-brand-gold/40 px-2.5 sm:px-3 py-2 rounded-xl transition-colors cursor-pointer" title="Önceden aldığın yedeği geri yükle">
+                        <i class="fa-solid fa-upload"></i> <span class="hidden sm:inline">Yedek Yükle</span>
+                        <input type="file" id="import-backup-input" accept=".json" class="hidden">
+                    </label>
+                    <button id="reset-default-btn" class="text-xs font-bold bg-rose-500/20 hover:bg-rose-600 text-rose-200 hover:text-white border border-rose-400/30 px-3 py-2 rounded-xl transition-colors">
+                        Varsayılana Sıfırla
+                    </button>
+                    <button id="close-admin-btn" class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition-colors">
+                        <i class="fa-solid fa-xmark text-lg"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div id="admin-theme-panel" class="hidden flex-1 overflow-y-auto p-6 max-w-3xl mx-auto w-full space-y-5">
+                <div class="bg-white rounded-2xl p-6 border border-slate-200 space-y-4">
+                    <div class="flex items-center justify-between">
+                        <h4 class="font-bold text-brand-navy text-base">Site Renk & Arka Plan Ayarları</h4>
+                        <button id="reset-theme-btn" type="button" class="text-xs font-bold text-rose-600 hover:underline">
+                            Varsayılan Renklere Dön
+                        </button>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1.5">Ana Koyu Renk (Navbar / Hero)</label>
+                            <input type="color" id="theme-primary-color" value="#0A0F1F" class="w-full h-11 rounded-xl cursor-pointer border border-slate-200">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1.5">Sayfa Arka Plan Rengi</label>
+                            <input type="color" id="theme-bg-color" value="#F4F6FA" class="w-full h-11 rounded-xl cursor-pointer border border-slate-200">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1.5">Vurgu Rengi (Altın)</label>
+                            <input type="color" id="theme-accent-color" value="#D4B26F" class="w-full h-11 rounded-xl cursor-pointer border border-slate-200">
+                        </div>
+                    </div>
+                    <button id="apply-theme-btn" type="button" class="w-full bg-gradient-to-r from-brand-gold to-brand-amber text-brand-navy font-extrabold py-3 rounded-xl shadow-gold text-sm">
+                        Renk Ayarlarını Kaydet & Uygula
+                    </button>
+                </div>
+            </div>
+
+            <div id="admin-listings-panel" class="flex-1 overflow-y-auto p-4 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <div class="lg:col-span-5 bg-white rounded-2xl p-5 border border-slate-200 h-fit">
+                    <div class="flex items-center justify-between mb-4">
+                        <h4 id="admin-form-title" class="font-bold text-brand-navy text-base">Yeni İlan Ekle</h4>
+                        <button id="admin-cancel-edit" type="button" class="hidden text-xs font-bold text-rose-600 hover:underline">
+                            İptal Et
+                        </button>
+                    </div>
+
+                    <form id="admin-form" class="space-y-3">
+                        <input type="hidden" id="edit-id" value="">
+
+                        <div>
+                            <label class="block text-[11px] font-bold text-slate-600 mb-1">İlan Başlığı *</label>
+                            <input type="text" id="form-title" required placeholder="Örn: Çiftlikönü'nde Satılık 2+1 Daire" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs focus:ring-2 focus:ring-brand-gold focus:outline-none">
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-2.5">
+                            <div>
+                                <label class="block text-[11px] font-bold text-slate-600 mb-1">Fiyat *</label>
+                                <input type="text" id="form-price" required placeholder="Örn: 3.350.000 TL" class="w-full px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs focus:ring-2 focus:ring-brand-gold focus:outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-bold text-slate-600 mb-1">İlçe</label>
+                                <select id="form-district" class="w-full px-2.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-semibold focus:outline-none">
+                                    <option value="Süleymanpaşa">Süleymanpaşa</option>
+                                    <option value="Malkara">Malkara</option>
+                                    <option value="Şarköy">Şarköy</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-3 gap-2.5">
+                            <div>
+                                <label class="block text-[11px] font-bold text-slate-600 mb-1">Tür</label>
+                                <select id="form-type" class="w-full px-2.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-semibold focus:outline-none">
+                                    <option value="Satılık">Satılık</option>
+                                    <option value="Kiralık">Kiralık</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-bold text-slate-600 mb-1">Kategori</label>
+                                <select id="form-category" class="w-full px-2.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-semibold focus:outline-none">
+                                    <option value="Daire">Daire</option>
+                                    <option value="Konut">Konut</option>
+                                    <option value="Arsa">Arsa</option>
+                                    <option value="Tarla">Tarla</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-bold text-slate-600 mb-1">Durum</label>
+                                <select id="form-status" class="w-full px-2.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-semibold focus:outline-none">
+                                    <option value="Aktif">Aktif</option>
+                                    <option value="Satıldı">Satıldı</option>
+                                    <option value="Kiralandı">Kiralandı</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-3 gap-2.5">
+                            <div>
+                                <label class="block text-[11px] font-bold text-slate-600 mb-1">m²</label>
+                                <input type="text" id="form-area" placeholder="Örn: 120 m²" class="w-full px-2.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs focus:ring-2 focus:ring-brand-gold focus:outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-bold text-slate-600 mb-1">Oda / Tip</label>
+                                <input type="text" id="form-rooms" placeholder="Örn: 2+1" class="w-full px-2.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs focus:ring-2 focus:ring-brand-gold focus:outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-bold text-slate-600 mb-1">Kat / İmar</label>
+                                <input type="text" id="form-detail" placeholder="Örn: 3. Kat" class="w-full px-2.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs focus:ring-2 focus:ring-brand-gold focus:outline-none">
+                            </div>
+                        </div>
+
+                        <div class="bg-slate-50 p-3 rounded-xl border border-dashed border-slate-300">
+                            <label class="block text-[11px] font-bold text-slate-700 mb-2">
+                                <i class="fa-solid fa-camera text-brand-gold mr-1"></i> Kapak / Başlık Fotoğrafı
+                            </label>
+                            <div class="flex items-center space-x-3">
+                                <img id="form-img-preview" src="https://placehold.co/120x80/0B132B/C8A96B?text=Gorsel" class="w-20 h-14 object-cover rounded-lg border border-slate-200 flex-shrink-0">
+                                <input type="file" id="form-image-file" accept="image/*" class="text-xs text-slate-600 file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-brand-navy file:text-white hover:file:bg-brand-slate cursor-pointer w-full">
+                            </div>
+                        </div>
+
+                        <div class="bg-amber-50/60 p-3 rounded-xl border border-dashed border-brand-gold/70">
+                            <label class="block text-[11px] font-bold text-slate-800 mb-1.5">
+                                <i class="fa-solid fa-images text-brand-amber mr-1"></i> Oda / Ek Fotoğraflar (Galeri)
+                            </label>
+                            <p class="text-[10px] text-slate-500 mb-2">Birden fazla oda fotoğrafını aynı anda seçip ekleyebilirsiniz.</p>
+                            <input type="file" id="form-gallery-files" accept="image/*" multiple class="text-xs text-slate-600 file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-brand-gold file:text-brand-navy hover:file:brightness-95 cursor-pointer w-full mb-2.5">
+                            <div id="form-gallery-preview" class="flex flex-wrap gap-2"></div>
+                        </div>
+
+                        <label class="flex items-center space-x-2 text-xs font-bold text-slate-700 cursor-pointer pt-1">
+                            <input type="checkbox" id="form-showcase" class="w-4 h-4 accent-brand-amber rounded">
+                            <span>Vitrin İlanı Olarak Öne Çıkar</span>
+                        </label>
+
+                        <button type="submit" class="w-full bg-gradient-to-r from-brand-gold to-brand-amber text-brand-navy font-extrabold py-3 rounded-xl shadow-gold text-sm hover:brightness-105 transition-all">
+                            <i class="fa-solid fa-floppy-disk mr-1"></i> <span id="admin-submit-text">İlanı Kaydet</span>
+                        </button>
+                    </form>
+                </div>
+
+                <div class="lg:col-span-7 flex flex-col">
+                    <div class="flex items-center justify-between mb-3 gap-2">
+                        <h4 class="font-bold text-brand-navy text-base">Mevcut İlanlar (<span id="admin-list-count">35</span>)</h4>
+                        <input type="text" id="admin-search" placeholder="Listede hızlı ara..." class="px-3.5 py-2 rounded-xl bg-white border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-brand-gold w-48 sm:w-64">
+                    </div>
+
+                    <div id="admin-list" class="space-y-2.5 overflow-y-auto max-h-[60vh] pr-1"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bildirim Toast -->
+    <div id="toast" class="fixed top-24 right-4 z-[60] hidden bg-brand-navy text-white border border-brand-gold/50 px-5 py-3 rounded-2xl shadow-2xl text-sm font-semibold flex items-center space-x-2.5 animate-fade-in">
+        <i class="fa-solid fa-circle-check text-brand-gold"></i>
+        <span id="toast-msg"></span>
+    </div>
+
+    <!-- ==================== JAVASCRIPT ==================== -->
+    <script>
+        const STORAGE_KEY = 'erdogdu_emlak_listings_v2';
+
+        const imagePools = {
+            'Daire': [
+                'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=900&q=80',
+                'https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=900&q=80',
+                'https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=900&q=80',
+                'https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=900&q=80'
+            ],
+            'Konut': [
+                'https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=900&q=80',
+                'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=900&q=80',
+                'https://images.unsplash.com/photo-1564013799919-ab600027ffc6?auto=format&fit=crop&w=900&q=80'
+            ],
+            'Arsa': [
+                'https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=900&q=80',
+                'https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=900&q=80'
+            ],
+            'Tarla': [
+                'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900&q=80',
+                'https://images.unsplash.com/photo-1464226184884-fa280b87c399?auto=format&fit=crop&w=900&q=80'
+            ]
+        };
+
+        const defaultListings = [
+            { id: 1, isShowcase: true, title: "ACİL!!! GAZİOĞLU'NDA DUBLEKS MESKEN KAÇIRILMAYACAK FIRSAT!!!!", location: "Tekirdağ / Süleymanpaşa", date: "19 Aralık 2026", sortDate: "2026-12-19", price: "5.650.000 TL", type: "Satılık", category: "Konut", status: "Aktif", area: "", rooms: "Dubleks", detail: "" },
+            { id: 2, isShowcase: true, title: "ERDOĞDU EMLAK'tan ÇİFTLİKÖNÜ MAHALLESİNDE SATILIK 2+1 DAİRE !!!", location: "Tekirdağ / Süleymanpaşa", date: "18 Aralık 2026", sortDate: "2026-12-18", price: "3.350.000 TL", type: "Satılık", category: "Daire", status: "Aktif", area: "", rooms: "2+1", detail: "" },
+            { id: 3, isShowcase: true, title: "KISA SÜRELİ FİYAT DÜŞTÜ, ACİL SATILIK ARSA !!!", location: "Tekirdağ / Süleymanpaşa", date: "09 Aralık 2026", sortDate: "2026-12-09", price: "1.450.000 TL", type: "Satılık", category: "Arsa", status: "Aktif", area: "", rooms: "", detail: "Acil Satılık" },
+            { id: 4, isShowcase: true, title: "ERDOĞDU EMLAK'tan ÇARŞI MERKEZİNDE GENİŞ 2+1 KİRALIK DAİRE!!!", location: "Tekirdağ / Süleymanpaşa", date: "05 Aralık 2026", sortDate: "2026-12-05", price: "20.000 TL", type: "Kiralık", category: "Daire", status: "Aktif", area: "", rooms: "2+1", detail: "Çarşı Merkez" },
+            { id: 5, isShowcase: true, title: "AHMEDİKLİ'DE CADDE CEPHELİ 5711m² YATIRIMLIK TARLA !!!", location: "Tekirdağ / Süleymanpaşa", date: "29 Kasım 2026", sortDate: "2026-11-29", price: "4.050.000 TL", type: "Satılık", category: "Tarla", status: "Aktif", area: "5711 m²", rooms: "", detail: "Cadde Cepheli" },
+            { id: 6, isShowcase: true, title: "ERDOĞDU EMLAK'tan İYİ KONUMDA SATILIK TARLA !!!", location: "Tekirdağ / Süleymanpaşa", date: "29 Kasım 2026", sortDate: "2026-11-29", price: "2.850.000 TL", type: "Satılık", category: "Tarla", status: "Aktif", area: "", rooms: "", detail: "" },
+            { id: 7, isShowcase: true, title: "DOĞANIN İÇİNDE, ŞEHRİN YANI BAŞINDA LÜKS BİR YAŞAM!", location: "Tekirdağ / Süleymanpaşa", date: "22 Kasım 2026", sortDate: "2026-11-22", price: "28.150.000 TL", type: "Satılık", category: "Konut", status: "Aktif", area: "", rooms: "", detail: "Lüks Yaşam" },
+            { id: 8, isShowcase: false, title: "ERDOĞDU EMLAK'tan ESKİCAMİ MAHALLESİNDE SATILIK DAİRE!!!", location: "Tekirdağ / Süleymanpaşa", date: "20 Aralık 2026", sortDate: "2026-12-20", price: "2.250.000 TL", type: "Satılık", category: "Daire", status: "Aktif", area: "", rooms: "", detail: "" },
+            { id: 9, isShowcase: false, title: "HÜRRİYET MAHALLESİ OKULLAR BÖLGESİ KİRALIK 2+1 DAİRE!!!!", location: "Tekirdağ / Süleymanpaşa", date: "19 Aralık 2026", sortDate: "2026-12-19", price: "20.000 TL", type: "Kiralık", category: "Daire", status: "Aktif", area: "", rooms: "2+1", detail: "Okullar Bölgesi" },
+            { id: 10, isShowcase: false, title: "ERDOĞDU EMLAK'tan ALTINOVA MAHALLESİNDE SATILIK 3+1 DAİRE!!!!", location: "Tekirdağ / Süleymanpaşa", date: "18 Aralık 2026", sortDate: "2026-12-18", price: "3.500.000 TL", type: "Satılık", category: "Daire", status: "Aktif", area: "", rooms: "3+1", detail: "" },
+            { id: 11, isShowcase: false, title: "ERDOĞDU EMLAK'tan ALTINOVA MAHALLESİNDE KİRALIK 1+1 DAİRE!!", location: "Tekirdağ / Süleymanpaşa", date: "18 Aralık 2026", sortDate: "2026-12-18", price: "22.500 TL", type: "Kiralık", category: "Daire", status: "Aktif", area: "", rooms: "1+1", detail: "" },
+            { id: 12, isShowcase: false, title: "HEMEN ALIN, İFRAZ EDİP ÇİFT TAPU İLE KAZANCINIZI İKİYE KATLAYIN!", location: "Tekirdağ / Malkara", date: "18 Aralık 2026", sortDate: "2026-12-18", price: "1.600.000 TL", type: "Satılık", category: "Arsa", status: "Aktif", area: "", rooms: "", detail: "İfrazlı Çift Tapu" },
+            { id: 13, isShowcase: false, title: "ERDOĞDU EMLAK'tan ÇARŞI MERKEZİNDE 2+1 KİRALIK DAİRE!!!", location: "Tekirdağ / Süleymanpaşa", date: "09 Aralık 2026", sortDate: "2026-12-09", price: "20.000 TL", type: "Kiralık", category: "Daire", status: "Aktif", area: "", rooms: "2+1", detail: "Çarşı Merkez" },
+            { id: 14, isShowcase: false, title: "SELÇUK MAHALLESİ'NDE YATIRIMLIK VE TARIMA UYGUN MUAZZAM TARLA !", location: "Tekirdağ / Süleymanpaşa", date: "09 Aralık 2026", sortDate: "2026-12-09", price: "Fiyat İçin Arayın", type: "Satılık", category: "Tarla", status: "Aktif", area: "", rooms: "", detail: "Tarıma Uygun" },
+            { id: 15, isShowcase: false, title: "ERDOĞDU EMLAK'tan ÇOK İYİ KONUMDA SATILIK TARLA!!!", location: "Tekirdağ / Süleymanpaşa", date: "04 Aralık 2026", sortDate: "2026-12-04", price: "Fiyat İçin Arayın", type: "Satılık", category: "Tarla", status: "Aktif", area: "", rooms: "", detail: "" },
+            { id: 16, isShowcase: false, title: "TEKİRDAĞ SÜLEYMANPAŞA OĞUZLU'DA YÜKSEK VERİMLİ YATIRIMLIK TARLA!", location: "Tekirdağ / Süleymanpaşa", date: "03 Aralık 2026", sortDate: "2026-12-03", price: "6.200.000 TL", type: "Satılık", category: "Tarla", status: "Aktif", area: "", rooms: "", detail: "Yüksek Verimli" },
+            { id: 17, isShowcase: false, title: "ERDOĞDU EMLAK'tan ÇARŞI MERKEZİNDE 2+1 SATILIK DAİRE!!!", location: "Tekirdağ / Süleymanpaşa", date: "02 Aralık 2026", sortDate: "2026-12-02", price: "2.200.000 TL", type: "Satılık", category: "Daire", status: "Aktif", area: "", rooms: "2+1", detail: "" },
+            { id: 18, isShowcase: false, title: "ERDOĞDU EMLAK'tan HÜKÜMET CADDESİ ÜZERİ 2+1 KİRALIK DAİRE !!!", location: "Tekirdağ / Süleymanpaşa", date: "02 Aralık 2026", sortDate: "2026-12-02", price: "20.000 TL", type: "Kiralık", category: "Daire", status: "Aktif", area: "", rooms: "2+1", detail: "Hükümet Cad." },
+            { id: 19, isShowcase: false, title: "ERDOĞDU EMLAK'TAN BARBAROS'TA PROJEYE HAZIR SATILIK ARSA !", location: "Tekirdağ / Süleymanpaşa", date: "29 Kasım 2026", sortDate: "2026-11-29", price: "Fiyat İçin Arayın", type: "Satılık", category: "Arsa", status: "Aktif", area: "", rooms: "", detail: "Projeye Hazır" },
+            { id: 20, isShowcase: false, title: "ERDOĞDU EMLAK'TAN RESMİ YOLU AÇIK YATIRIMLIK MÜKEMMEL ARAZİ !", location: "Tekirdağ / Süleymanpaşa", date: "29 Kasım 2026", sortDate: "2026-11-29", price: "Fiyat İçin Arayın", type: "Satılık", category: "Arsa", status: "Aktif", area: "", rooms: "", detail: "Resmi Yolu Açık" },
+            { id: 21, isShowcase: false, title: "ERDOĞDU EMLAK'tan ÇINARLI MAHALLESİNDE 2+1 SATILIK DAİRE!!!", location: "Tekirdağ / Süleymanpaşa", date: "27 Kasım 2026", sortDate: "2026-11-27", price: "2.700.000 TL", type: "Satılık", category: "Daire", status: "Aktif", area: "", rooms: "2+1", detail: "" },
+            { id: 22, isShowcase: false, title: "ERDOĞDU EMLAK'tan ZAFER MAHALLESİNDE KİRALIK 2+1 DAİRE!!!", location: "Tekirdağ / Süleymanpaşa", date: "26 Kasım 2026", sortDate: "2026-11-26", price: "20.000 TL", type: "Kiralık", category: "Daire", status: "Aktif", area: "", rooms: "2+1", detail: "" },
+            { id: 23, isShowcase: false, title: "ÇINARLI MAHALLESİ'NDE GENİŞ FERAH 3+1 KİRALIK DAİRE!!!", location: "Tekirdağ / Süleymanpaşa", date: "26 Kasım 2026", sortDate: "2026-11-26", price: "30.000 TL", type: "Kiralık", category: "Daire", status: "Aktif", area: "", rooms: "3+1", detail: "" },
+            { id: 24, isShowcase: false, title: "SATILIK KÖY EVİ!!! KISA SÜRELİĞİNE GEÇERLİ FİYAT!!!", location: "Tekirdağ / Malkara", date: "26 Kasım 2026", sortDate: "2026-11-26", price: "2.250.000 TL", type: "Satılık", category: "Konut", status: "Aktif", area: "", rooms: "Köy Evi", detail: "" },
+            { id: 25, isShowcase: false, title: "ERDOĞDU EMLAK GÜVENCESİYLE YATIRIMA UYGUN 3+1 SATILIK DAİRE!!!", location: "Tekirdağ / Süleymanpaşa", date: "25 Kasım 2026", sortDate: "2026-11-25", price: "2.950.000 TL", type: "Satılık", category: "Daire", status: "Aktif", area: "", rooms: "3+1", detail: "" },
+            { id: 26, isShowcase: false, title: "ERDOĞDU EMLAK'tan ORTACAMİ MAHALLESİNDE SATILIK DAİRE !!!", location: "Tekirdağ / Süleymanpaşa", date: "24 Kasım 2026", sortDate: "2026-11-24", price: "2.500.000 TL", type: "Satılık", category: "Daire", status: "Aktif", area: "", rooms: "", detail: "" },
+            { id: 27, isShowcase: false, title: "ERDOĞDU EMLAK'TAN MERMERDE SATILIK FIRSAT PARSEL !", location: "Tekirdağ / Süleymanpaşa", date: "23 Kasım 2026", sortDate: "2026-11-23", price: "1.100.000 TL", type: "Satılık", category: "Arsa", status: "Aktif", area: "", rooms: "", detail: "Fırsat Parsel" },
+            { id: 28, isShowcase: false, title: "ERDOĞDU EMLAK'tan ÇOK İYİ KONUMDA SATILIK TARLA !!!", location: "Tekirdağ / Süleymanpaşa", date: "22 Kasım 2026", sortDate: "2026-11-22", price: "3.000.000 TL", type: "Satılık", category: "Tarla", status: "Aktif", area: "", rooms: "", detail: "" },
+            { id: 29, isShowcase: false, title: "ERDOĞDU EMLAK'tan ÇİFTLİKÖNÜ MAHALLESİNDE SATILIK MÜSTAKİL EV!", location: "Tekirdağ / Süleymanpaşa", date: "21 Kasım 2026", sortDate: "2026-11-21", price: "3.300.000 TL", type: "Satılık", category: "Konut", status: "Aktif", area: "", rooms: "Müstakil", detail: "" },
+            { id: 30, isShowcase: false, title: "ERDOĞDU EMLAK'TAN DOĞA İLE İÇ İÇE SATILIK ARAZİ!!", location: "Tekirdağ / Süleymanpaşa", date: "22 Kasım 2026", sortDate: "2026-11-22", price: "1.750.000 TL", type: "Satılık", category: "Arsa", status: "Aktif", area: "", rooms: "", detail: "" },
+            { id: 31, isShowcase: false, title: "ERDOĞDU EMLAK'tan NUSRATLI Mh. SATILIK KONUT İMARLI ARSA !!!!", location: "Tekirdağ / Süleymanpaşa", date: "21 Kasım 2026", sortDate: "2026-11-21", price: "9.650.000 TL", type: "Satılık", category: "Arsa", status: "Aktif", area: "", rooms: "", detail: "Konut İmarlı" },
+            { id: 32, isShowcase: false, title: "SELÇUK'TA ÇİFT CEPHE KADASTRAL YOLLU YATIRIMLIK MUHTEŞEM TARLA!", location: "Tekirdağ / Süleymanpaşa", date: "22 Kasım 2026", sortDate: "2026-11-22", price: "2.200.000 TL", type: "Satılık", category: "Tarla", status: "Aktif", area: "", rooms: "", detail: "Kadastral Yollu" },
+            { id: 33, isShowcase: false, title: "ERDOĞDU EMLAK'tan TOPAĞAÇ MAHALLESİNDE SATILIK KONUT İMARLI ARSA", location: "Tekirdağ / Süleymanpaşa", date: "20 Kasım 2026", sortDate: "2026-11-20", price: "2.399.000 TL", type: "Satılık", category: "Arsa", status: "Aktif", area: "", rooms: "", detail: "Konut İmarlı" },
+            { id: 34, isShowcase: false, title: "YENİKÖY'DE ÇİFT CEPHE MÜSTAKİL SATILIK FIRSAT PARSEL !", location: "Tekirdağ / Süleymanpaşa", date: "22 Kasım 2026", sortDate: "2026-11-22", price: "1.250.000 TL", type: "Satılık", category: "Arsa", status: "Aktif", area: "", rooms: "", detail: "Çift Cephe" },
+            { id: 35, isShowcase: false, title: "YENİKÖY'DE UYGUN FİYATA MÜSTAKİL SATILIK PARSEL!", location: "Tekirdağ / Süleymanpaşa", date: "22 Kasım 2026", sortDate: "2026-11-22", price: "600.000 TL", type: "Satılık", category: "Arsa", status: "Aktif", area: "", rooms: "", detail: "Müstakil Tapu" }
+        ].map(item => {
+            const pool = imagePools[item.category] || imagePools['Daire'];
+            const cover = pool[item.id % pool.length];
+            const gallery = pool.filter((_, idx) => idx !== item.id % pool.length);
+            return { ...item, image: cover, gallery };
+        });
+
+        let listings = [];
+        let uploadedImageDataUrl = null;
+        let currentGalleryForm = [];
+        let activeModalGallery = [];
+        let activeModalIndex = 0;
+
+        function loadListings() {
+            try {
+                const candidateKeys = [STORAGE_KEY, 'erdogdu_emlak_listings_v1', 'erdogdu_emlak_listings'];
+                for (const key of candidateKeys) {
+                    const saved = localStorage.getItem(key);
+                    if (saved) {
+                        const parsed = JSON.parse(saved);
+                        if (Array.isArray(parsed) && parsed.length > 0) {
+                            listings = parsed;
+                            return;
+                        }
+                    }
+                }
+                listings = JSON.parse(JSON.stringify(defaultListings));
+            } catch (e) {
+                listings = JSON.parse(JSON.stringify(defaultListings));
+            }
+        }
+
+        function saveListings() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(listings));
+            } catch (e) {
+                showToast('Uyarı: Fotoğraf boyutu çok büyük olduğu için hafıza doldu.');
+            }
+            updateStats();
+            renderVitrin();
+            renderListings();
+            renderAdminList();
+        }
+
+        let toastTimer = null;
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const msgEl = document.getElementById('toast-msg');
+            if (!toast || !msgEl) return;
+            msgEl.textContent = message;
+            toast.classList.remove('hidden');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => toast.classList.add('hidden'), 3500);
+        }
+
+        function parsePrice(priceStr) {
+            if (!priceStr) return Number.MAX_SAFE_INTEGER;
+            const digits = String(priceStr).replace(/[^\d]/g, '');
+            return digits ? parseInt(digits, 10) : Number.MAX_SAFE_INTEGER;
+        }
+
+        function updateStats() {
+            const total = listings.length;
+            const showcase = listings.filter(l => l.isShowcase).length;
+            const heroBadge = document.getElementById('hero-count-badge');
+            const statTotal = document.getElementById('stat-total');
+            const statShowcase = document.getElementById('stat-showcase');
+            if (heroBadge) heroBadge.textContent = `${total}+ Aktif Portföy`;
+            if (statTotal) statTotal.textContent = total;
+            if (statShowcase) statShowcase.textContent = showcase;
+        }
+
+        window.quickFilter = function(type) {
+            const typeEl = document.getElementById('type-filter');
+            if (typeEl) {
+                typeEl.value = type;
+                renderListings();
+            }
+            const portfoyEl = document.getElementById('portfoy');
+            if (portfoyEl) portfoyEl.scrollIntoView({ behavior: 'smooth' });
+        };
+
+        function createPropertyCard(item) {
+            const card = document.createElement('article');
+            card.className = "group bg-white rounded-3xl overflow-hidden shadow-soft border border-slate-100 hover:shadow-card hover:-translate-y-1 transition-all duration-300 flex flex-col cursor-pointer";
+            card.onclick = () => openModal(item);
+
+            const isClosed = item.status === 'Satıldı' || item.status === 'Kiralandı';
+            const badgeColor = item.type === 'Kiralık' ? 'bg-sky-600 text-white' : 'bg-emerald-600 text-white';
+
+            card.innerHTML = `
+                <div class="relative h-56 overflow-hidden bg-slate-200">
+                    <img src="${item.image}" alt="${item.title}" loading="lazy"
+                        onerror="this.src='https://placehold.co/800x600/0B132B/C8A96B?text=ERDOGDU+EMLAK'"
+                        class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ${isClosed ? 'grayscale opacity-75' : ''}">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/15"></div>
+
+                    <div class="absolute top-3.5 left-3.5 flex flex-wrap gap-1.5">
+                        <span class="px-3 py-1 rounded-full text-[11px] font-extrabold shadow ${badgeColor}">${item.type}</span>
+                        <span class="px-3 py-1 rounded-full text-[11px] font-bold bg-white/95 text-brand-navy shadow">${item.category}</span>
+                        ${item.isShowcase ? `<span class="px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-gradient-to-r from-brand-gold to-brand-amber text-brand-navy shadow"><i class="fa-solid fa-crown mr-1"></i>Vitrin</span>` : ''}
+                    </div>
+
+                    ${isClosed ? `<div class="absolute inset-0 flex items-center justify-center bg-black/35"><span class="px-4 py-1.5 rounded-full bg-rose-600 text-white font-extrabold text-sm tracking-wider shadow-lg">${item.status.toUpperCase()}</span></div>` : ''}
+
+                    <div class="absolute bottom-3.5 left-3.5 right-3.5 flex items-end justify-between gap-2">
+                        <span class="text-white font-extrabold text-lg sm:text-xl drop-shadow">${item.price}</span>
+                        ${Array.isArray(item.gallery) && item.gallery.length > 0 ? `<span class="bg-black/60 backdrop-blur-sm text-white text-[11px] font-bold px-2.5 py-1 rounded-full"><i class="fa-solid fa-images text-brand-gold mr-1"></i>${item.gallery.length + 1}</span>` : ''}
+                    </div>
+                </div>
+
+                <div class="p-5 flex-1 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between text-[11px] font-semibold text-slate-400 mb-2">
+                            <span class="text-brand-gold font-bold truncate"><i class="fa-solid fa-location-dot mr-1"></i>${item.location}</span>
+                            <span class="flex-shrink-0 ml-2">${item.date}</span>
+                        </div>
+                        <h3 class="font-bold text-brand-navy text-base leading-snug line-clamp-2 group-hover:text-brand-gold transition-colors">${item.title}</h3>
+                    </div>
+
+                    <div class="mt-4 pt-3.5 border-t border-slate-100 flex items-center justify-between text-xs text-slate-600 font-semibold">
+                        <div class="flex items-center gap-3">
+                            ${item.rooms ? `<span><i class="fa-solid fa-door-open text-brand-gold mr-1"></i>${item.rooms}</span>` : ''}
+                            ${item.area ? `<span><i class="fa-solid fa-ruler-combined text-brand-gold mr-1"></i>${item.area}</span>` : ''}
+                            ${!item.rooms && !item.area && item.detail ? `<span><i class="fa-solid fa-tag text-brand-gold mr-1"></i>${item.detail}</span>` : ''}
+                        </div>
+                        <span class="text-brand-navy font-bold group-hover:translate-x-1 transition-transform">İncele <i class="fa-solid fa-arrow-right ml-0.5 text-brand-gold"></i></span>
+                    </div>
+                </div>
+            `;
+            return card;
+        }
+
+        function renderVitrin() {
+            const grid = document.getElementById('vitrin-grid');
+            if (!grid) return;
+            grid.innerHTML = '';
+            listings.filter(l => l.isShowcase).forEach(item => grid.appendChild(createPropertyCard(item)));
+        }
+
+        function renderListings() {
+            const grid = document.getElementById('listings-grid');
+            const noResults = document.getElementById('no-results');
+            const visibleCountEl = document.getElementById('visible-count');
+            if (!grid) return;
+
+            const q = (document.getElementById('search-input')?.value || '').trim().toLocaleLowerCase('tr-TR');
+            const typeVal = document.getElementById('type-filter')?.value || 'all';
+            const catVal = document.getElementById('category-filter')?.value || 'all';
+            const distVal = document.getElementById('district-filter')?.value || 'all';
+            const sortVal = document.getElementById('sort-select')?.value || 'newest';
+
+            let filtered = listings.filter(item => {
+                if (typeVal !== 'all' && item.type !== typeVal) return false;
+                if (catVal !== 'all' && item.category !== catVal) return false;
+                if (distVal !== 'all' && !item.location.includes(distVal)) return false;
+                if (q) {
+                    const haystack = `${item.title} ${item.location} ${item.category} ${item.type} ${item.detail || ''} ${item.rooms || ''}`.toLocaleLowerCase('tr-TR');
+                    if (!haystack.includes(q)) return false;
+                }
+                return true;
+            });
+
+            if (sortVal === 'price-asc') {
+                filtered.sort((a, b) => parsePrice(a.price) - parsePrice(b.price));
+            } else if (sortVal === 'price-desc') {
+                filtered.sort((a, b) => parsePrice(b.price) - parsePrice(a.price));
+            } else {
+                filtered.sort((a, b) => (b.sortDate || '').localeCompare(a.sortDate || ''));
+            }
+
+            grid.innerHTML = '';
+            if (visibleCountEl) visibleCountEl.textContent = filtered.length;
+
+            if (filtered.length === 0) {
+                noResults?.classList.remove('hidden');
+            } else {
+                noResults?.classList.add('hidden');
+                filtered.forEach(item => grid.appendChild(createPropertyCard(item)));
+            }
+        }
+
+        ['search-input', 'type-filter', 'category-filter', 'district-filter', 'sort-select'].forEach(id => {
+            const el = document.getElementById(id);
+            if (el) el.addEventListener(id === 'search-input' ? 'input' : 'change', renderListings);
+        });
+
+        document.getElementById('reset-filters-btn')?.addEventListener('click', () => {
+            document.getElementById('search-input').value = '';
+            document.getElementById('type-filter').value = 'all';
+            document.getElementById('category-filter').value = 'all';
+            document.getElementById('district-filter').value = 'all';
+            document.getElementById('sort-select').value = 'newest';
+            renderListings();
+        });
+
+        document.getElementById('valuation-form')?.addEventListener('submit', (e) => {
+            e.preventDefault();
+            document.getElementById('val-success').classList.remove('hidden');
+            e.target.reset();
+            showToast('Değerlendirme talebiniz alındı!');
+            setTimeout(() => document.getElementById('val-success').classList.add('hidden'), 5000);
+        });
+
+        document.getElementById('val-whatsapp-btn')?.addEventListener('click', () => {
+            const name = document.getElementById('val-name').value.trim() || '-';
+            const phone = document.getElementById('val-phone').value.trim() || '-';
+            const type = document.getElementById('val-type').value;
+            const loc = document.getElementById('val-location').value.trim() || '-';
+            const note = document.getElementById('val-note').value.trim() || '-';
+            const msg = encodeURIComponent(`Merhaba Erdoğdu Emlak, gayrimenkulümü değerlendirmek istiyorum.\nAd: ${name}\nTelefon: ${phone}\nTür: ${type}\nKonum: ${loc}\nNot: ${note}`);
+            window.open(`https://wa.me/905376473681?text=${msg}`, '_blank');
+        });
+
+        const propModal = document.getElementById('property-modal');
+
+        function updateModalGalleryView() {
+            const imgEl = document.getElementById('modal-image');
+            const prevBtn = document.getElementById('gallery-prev-btn');
+            const nextBtn = document.getElementById('gallery-next-btn');
+            const counter = document.getElementById('gallery-counter');
+            const counterText = document.getElementById('gallery-counter-text');
+            const thumbsEl = document.getElementById('gallery-thumbs');
+
+            if (!activeModalGallery.length) return;
+            imgEl.src = activeModalGallery[activeModalIndex];
+
+            const hasMultiple = activeModalGallery.length > 1;
+            prevBtn.classList.toggle('hidden', !hasMultiple);
+            nextBtn.classList.toggle('hidden', !hasMultiple);
+            counter.classList.toggle('hidden', !hasMultiple);
+            thumbsEl.classList.toggle('hidden', !hasMultiple);
+
+            if (hasMultiple) {
+                counterText.textContent = `${activeModalIndex + 1} / ${activeModalGallery.length}`;
+                thumbsEl.innerHTML = '';
+                activeModalGallery.forEach((src, idx) => {
+                    const thumb = document.createElement('button');
+                    thumb.type = 'button';
+                    thumb.className = `relative flex-shrink-0 w-20 h-14 rounded-xl overflow-hidden border-2 transition-all ${idx === activeModalIndex ? 'border-brand-gold scale-105 shadow-lg ring-2 ring-brand-gold/40' : 'border-white/10 opacity-55 hover:opacity-100'}`;
+                    thumb.innerHTML = `<img src="${src}" alt="Fotoğraf ${idx + 1}" class="w-full h-full object-cover">`;
+                    thumb.onclick = () => {
+                        activeModalIndex = idx;
+                        updateModalGalleryView();
+                    };
+                    thumbsEl.appendChild(thumb);
+                });
+            }
+        }
+
+        document.getElementById('gallery-prev-btn')?.addEventListener('click', (e) => {
+            e.stopPropagation();
+            if (activeModalGallery.length <= 1) return;
+            activeModalIndex = (activeModalIndex - 1 + activeModalGallery.length) % activeModalGallery.length;
+            updateModalGalleryView();
+        });
+
+        document.getElementById('gallery-next-btn')?.addEventListener('click', (e) => {
+            e.stopPropagation();
+            if (activeModalGallery.length <= 1) return;
+            activeModalIndex = (activeModalIndex + 1) % activeModalGallery.length;
+            updateModalGalleryView();
+        });
+
+        function openModal(item) {
+            const extraPhotos = Array.isArray(item.gallery) ? item.gallery : [];
+            activeModalGallery = [item.image, ...extraPhotos];
+            activeModalIndex = 0;
+            updateModalGalleryView();
+
+            document.getElementById('modal-title').textContent = item.title;
+            document.getElementById('modal-price').textContent = item.price;
+            document.getElementById('modal-type-cat').textContent = `${item.type} • ${item.category}`;
+            document.querySelector('#modal-location span').textContent = item.location;
+            document.querySelector('#modal-date span').textContent = item.date;
+
+            document.getElementById('modal-vitrin').classList.toggle('hidden', !item.isShowcase);
+
+            const statusEl = document.getElementById('modal-status-badge');
+            if (item.status === 'Satıldı' || item.status === 'Kiralandı') {
+                statusEl.textContent = item.status.toUpperCase();
+                statusEl.classList.remove('hidden');
+            } else {
+                statusEl.classList.add('hidden');
+            }
+
+            document.getElementById('modal-specs').innerHTML = `
+                <div class="bg-slate-50 rounded-xl p-3 border border-slate-100 text-center">
+                    <div class="text-[10px] font-bold uppercase text-slate-400">Alan / m²</div>
+                    <div class="text-sm font-bold text-brand-navy mt-0.5">${item.area || 'Belirtilmedi'}</div>
+                </div>
+                <div class="bg-slate-50 rounded-xl p-3 border border-slate-100 text-center">
+                    <div class="text-[10px] font-bold uppercase text-slate-400">Oda / Tip</div>
+                    <div class="text-sm font-bold text-brand-navy mt-0.5">${item.rooms || item.category}</div>
+                </div>
+                <div class="col-span-2 sm:col-span-1 bg-slate-50 rounded-xl p-3 border border-slate-100 text-center">
+                    <div class="text-[10px] font-bold uppercase text-slate-400">Kat / İmar</div>
+                    <div class="text-sm font-bold text-brand-navy mt-0.5">${item.detail || 'Bilgi Alın'}</div>
+                </div>
+            `;
+
+            const waText = encodeURIComponent(`Merhaba, Erdoğdu Emlak web sitenizdeki "${item.title}" (${item.location} - ${item.price}) ilanı hakkında bilgi almak istiyorum.`);
+            document.getElementById('modal-whatsapp-btn').href = `https://wa.me/905376473681?text=${waText}`;
+
+            propModal.classList.remove('hidden');
+            propModal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closePropModal() {
+            propModal.classList.add('hidden');
+            propModal.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+
+        document.getElementById('close-modal-btn')?.addEventListener('click', closePropModal);
+
+        // Yönetim Paneli
+        const adminModal = document.getElementById('admin-modal');
+
+        function openAdminPanel() {
+            renderAdminList();
+            adminModal.classList.remove('hidden');
+            adminModal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeAdminPanel() {
+            adminModal.classList.add('hidden');
+            adminModal.classList.remove('flex');
+            document.body.style.overflow = '';
+            if (window.location.hash.toLowerCase().includes('admin')) {
+                history.replaceState(null, '', window.location.pathname + window.location.search);
+            }
+        }
+
+        function checkAdminRoute() {
+            const hash = window.location.hash.toLowerCase();
+            const search = window.location.search.toLowerCase();
+            const path = window.location.pathname.toLowerCase();
+            if (hash.includes('/admin') || hash === '#admin' || search.includes('admin') || path.endsWith('/admin') || path.endsWith('/admin/')) {
+                openAdminPanel();
+            }
+        }
+
+        document.getElementById('close-admin-btn')?.addEventListener('click', closeAdminPanel);
+        window.addEventListener('hashchange', checkAdminRoute);
+
+        document.getElementById('form-image-file')?.addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(evt) {
+                uploadedImageDataUrl = evt.target.result;
+                document.getElementById('form-img-preview').src = uploadedImageDataUrl;
+            };
+            reader.readAsDataURL(file);
+        });
+
+        function renderFormGalleryPreview() {
+            const container = document.getElementById('form-gallery-preview');
+            container.innerHTML = '';
+            currentGalleryForm.forEach((src, index) => {
+                const wrap = document.createElement('div');
+                wrap.className = 'relative w-16 h-12 rounded-lg overflow-hidden border border-slate-200 group shadow-sm';
+                wrap.innerHTML = `
+                    <img src="${src}" class="w-full h-full object-cover">
+                    <button type="button" onclick="removeGalleryPhoto(${index})" title="Fotoğrafı Kaldır" class="absolute top-0.5 right-0.5 w-5 h-5 rounded-full bg-rose-600 text-white text-[10px] flex items-center justify-center shadow hover:bg-rose-700">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                `;
+                container.appendChild(wrap);
+            });
+        }
+
+        window.removeGalleryPhoto = function(index) {
+            currentGalleryForm.splice(index, 1);
+            renderFormGalleryPreview();
+        };
+
+        document.getElementById('form-gallery-files')?.addEventListener('change', function(e) {
+            const files = Array.from(e.target.files || []);
+            if (!files.length) return;
+            files.forEach(file => {
+                const reader = new FileReader();
+                reader.onload = function(evt) {
+                    currentGalleryForm.push(evt.target.result);
+                    renderFormGalleryPreview();
+                };
+                reader.readAsDataURL(file);
+            });
+            e.target.value = '';
+        });
+
+        function renderAdminList() {
+            const listEl = document.getElementById('admin-list');
+            const q = (document.getElementById('admin-search')?.value || '').trim().toLocaleLowerCase('tr-TR');
+            const filtered = listings.filter(l => !q || l.title.toLocaleLowerCase('tr-TR').includes(q) || l.location.toLocaleLowerCase('tr-TR').includes(q));
+            
+            document.getElementById('admin-list-count').textContent = filtered.length;
+            listEl.innerHTML = '';
+
+            filtered.forEach(item => {
+                const row = document.createElement('div');
+                row.className = "bg-white p-3 rounded-2xl border border-slate-200 flex items-center gap-3 hover:border-brand-gold transition-colors";
+                row.innerHTML = `
+                    <img src="${item.image}" alt="" class="w-16 h-12 rounded-xl object-cover flex-shrink-0 bg-slate-100">
+                    <div class="flex-1 min-w-0">
+                        <div class="flex items-center gap-1.5">
+                            ${item.isShowcase ? `<i class="fa-solid fa-crown text-brand-amber text-[10px]" title="Vitrin İlanı"></i>` : ''}
+                            <h5 class="text-xs font-bold text-brand-navy truncate">${item.title}</h5>
+                        </div>
+                        <div class="text-[11px] text-slate-500 mt-0.5 flex flex-wrap gap-x-2">
+                            <span class="font-bold text-brand-gold">${item.price}</span>
+                            <span>• ${item.type} ${item.category}</span>
+                            <span>• <strong class="${item.status === 'Aktif' ? 'text-emerald-600' : 'text-rose-600'}">${item.status}</strong></span>
+                        </div>
+                    </div>
+                    <div class="flex items-center space-x-1.5 flex-shrink-0">
+                        <button onclick="editListing(${item.id})" class="p-2 rounded-lg bg-slate-100 hover:bg-brand-navy hover:text-white text-slate-700 text-xs transition-colors" title="Düzenle / Fotoğraf Yükle">
+                            <i class="fa-solid fa-pen"></i>
+                        </button>
+                        <button onclick="deleteListing(${item.id})" class="p-2 rounded-lg bg-rose-50 hover:bg-rose-600 hover:text-white text-rose-600 text-xs transition-colors" title="Sil">
+                            <i class="fa-solid fa-trash"></i>
+                        </button>
+                    </div>
+                `;
+                listEl.appendChild(row);
+            });
+        }
+
+        document.getElementById('admin-search')?.addEventListener('input', renderAdminList);
+
+        window.editListing = function(id) {
+            const item = listings.find(l => l.id === id);
+            if (!item) return;
+            document.getElementById('edit-id').value = item.id;
+            document.getElementById('form-title').value = item.title;
+            document.getElementById('form-price').value = item.price;
+            document.getElementById('form-district').value = item.location.includes('Malkara') ? 'Malkara' : 'Süleymanpaşa';
+            document.getElementById('form-type').value = item.type;
+            document.getElementById('form-category').value = item.category;
+            document.getElementById('form-status').value = item.status || 'Aktif';
+            document.getElementById('form-area').value = item.area || '';
+            document.getElementById('form-rooms').value = item.rooms || '';
+            document.getElementById('form-detail').value = item.detail || '';
+            document.getElementById('form-showcase').checked = !!item.isShowcase;
+            document.getElementById('form-img-preview').src = item.image;
+            uploadedImageDataUrl = null;
+            currentGalleryForm = Array.isArray(item.gallery) ? [...item.gallery] : [];
+            renderFormGalleryPreview();
+
+            document.getElementById('admin-form-title').textContent = `İlan #${item.id} Düzenleniyor`;
+            document.getElementById('admin-submit-text').textContent = 'Değişiklikleri Güncelle';
+            document.getElementById('admin-cancel-edit').classList.remove('hidden');
+        };
+
+        function resetAdminForm() {
+            document.getElementById('admin-form').reset();
+            document.getElementById('edit-id').value = '';
+            document.getElementById('form-img-preview').src = 'https://placehold.co/120x80/0B132B/C8A96B?text=Gorsel';
+            uploadedImageDataUrl = null;
+            currentGalleryForm = [];
+            renderFormGalleryPreview();
+            document.getElementById('admin-form-title').textContent = 'Yeni İlan Ekle';
+            document.getElementById('admin-submit-text').textContent = 'İlanı Kaydet';
+            document.getElementById('admin-cancel-edit').classList.add('hidden');
+        }
+
+        document.getElementById('admin-cancel-edit')?.addEventListener('click', resetAdminForm);
+
+        document.getElementById('admin-form')?.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const editId = document.getElementById('edit-id').value;
+            const cat = document.getElementById('form-category').value;
+            const pool = imagePools[cat] || imagePools['Daire'];
+            const district = document.getElementById('form-district').value;
+
+            const payload = {
+                title: document.getElementById('form-title').value.trim(),
+                price: document.getElementById('form-price').value.trim(),
+                location: `Tekirdağ / ${district}`,
+                type: document.getElementById('form-type').value,
+                category: cat,
+                status: document.getElementById('form-status').value,
+                area: document.getElementById('form-area').value.trim(),
+                rooms: document.getElementById('form-rooms').value.trim(),
+                detail: document.getElementById('form-detail').value.trim(),
+                isShowcase: document.getElementById('form-showcase').checked,
+                gallery: [...currentGalleryForm]
+            };
+
+            if (editId) {
+                const idx = listings.findIndex(l => l.id === parseInt(editId, 10));
+                if (idx !== -1) {
+                    listings[idx] = {
+                        ...listings[idx],
+                        ...payload,
+                        image: uploadedImageDataUrl || listings[idx].image
+                    };
+                    showToast('İlan başarıyla güncellendi!');
+                }
+            } else {
+                const newId = listings.length ? Math.max(...listings.map(l => l.id)) + 1 : 1;
+                const today = new Date();
+                const months = ['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'];
+                const newItem = {
+                    id: newId,
+                    ...payload,
+                    date: `${today.getDate()} ${months[today.getMonth()]} ${today.getFullYear()}`,
+                    sortDate: today.toISOString().slice(0, 10),
+                    image: uploadedImageDataUrl || pool[newId % pool.length]
+                };
+                listings.unshift(newItem);
+                showToast('Yeni ilan portföye eklendi!');
+            }
+
+            saveListings();
+            resetAdminForm();
+        });
+
+        window.deleteListing = function(id) {
+            listings = listings.filter(l => l.id !== id);
+            saveListings();
+            showToast('İlan silindi.');
+        };
+
+        document.getElementById('reset-default-btn')?.addEventListener('click', () => {
+            listings = JSON.parse(JSON.stringify(defaultListings));
+            localStorage.removeItem(STORAGE_KEY);
+            saveListings();
+            resetAdminForm();
+            showToast('Tüm ilanlar varsayılan 35 ilana sıfırlandı.');
+        });
+
+        document.getElementById('export-backup-btn')?.addEventListener('click', () => {
+            const blob = new Blob([JSON.stringify(listings)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `erdogdu-emlak-yedek-${new Date().toISOString().slice(0, 10)}.json`;
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast('Yedek dosyası indirildi!');
+        });
+
+        document.getElementById('import-backup-input')?.addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (evt) => {
+                try {
+                    const imported = JSON.parse(evt.target.result);
+                    if (Array.isArray(imported) && imported.length > 0) {
+                        listings = imported;
+                        saveListings();
+                        showToast('Yedek ve tüm fotoğraflar başarıyla geri yüklendi!');
+                    } else {
+                        showToast('Geçersiz yedek dosyası.');
+                    }
+                } catch (err) {
+                    showToast('Yedek dosyası okunamadı.');
+                }
+            };
+            reader.readAsText(file);
+            e.target.value = '';
+        });
+
+        // Mobil Menü & Scroll
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const menuIcon = document.getElementById('menu-icon');
+
+        mobileMenuBtn?.addEventListener('click', () => {
+            const hidden = mobileMenu.classList.toggle('hidden');
+            menuIcon.classList.toggle('fa-bars', hidden);
+            menuIcon.classList.toggle('fa-xmark', !hidden);
+        });
+
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                menuIcon.classList.replace('fa-xmark', 'fa-bars');
+            });
+        });
+
+        window.addEventListener('scroll', () => {
+            document.getElementById('navbar')?.classList.toggle('navbar-scrolled', window.scrollY > 40);
+        });
+
+        // Admin Sekme Geçişi & Canlı Tema Ayarları
+        const tabListingsBtn = document.getElementById('tab-listings-btn');
+        const tabThemeBtn = document.getElementById('tab-theme-btn');
+        const listingsPanel = document.getElementById('admin-listings-panel');
+        const themePanel = document.getElementById('admin-theme-panel');
+        const THEME_KEY = 'erdogdu_html_theme';
+
+        function applySiteTheme(theme) {
+            if (!theme) return;
+            document.body.style.backgroundColor = theme.bg || '#F4F6FA';
+            const nav = document.getElementById('navbar');
+            const hero = document.getElementById('anasayfa');
+            if (nav && theme.primary) nav.style.backgroundColor = theme.primary;
+            if (hero && theme.primary) hero.style.backgroundColor = theme.primary;
+            document.getElementById('theme-primary-color').value = theme.primary || '#0A0F1F';
+            document.getElementById('theme-bg-color').value = theme.bg || '#F4F6FA';
+            document.getElementById('theme-accent-color').value = theme.accent || '#D4B26F';
+        }
+
+        tabListingsBtn?.addEventListener('click', () => {
+            listingsPanel.classList.remove('hidden');
+            themePanel.classList.add('hidden');
+            tabListingsBtn.className = 'px-3.5 py-1.5 rounded-lg text-xs font-bold bg-brand-gold text-brand-navy transition-all';
+            tabThemeBtn.className = 'px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-200 hover:text-white transition-all';
+        });
+
+        tabThemeBtn?.addEventListener('click', () => {
+            themePanel.classList.remove('hidden');
+            listingsPanel.classList.add('hidden');
+            tabThemeBtn.className = 'px-3.5 py-1.5 rounded-lg text-xs font-bold bg-brand-gold text-brand-navy transition-all';
+            tabListingsBtn.className = 'px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-200 hover:text-white transition-all';
+        });
+
+        document.getElementById('apply-theme-btn')?.addEventListener('click', () => {
+            const theme = {
+                primary: document.getElementById('theme-primary-color').value,
+                bg: document.getElementById('theme-bg-color').value,
+                accent: document.getElementById('theme-accent-color').value
+            };
+            localStorage.setItem(THEME_KEY, JSON.stringify(theme));
+            applySiteTheme(theme);
+            showToast('Site renkleri kaydedildi ve uygulandı!');
+        });
+
+        document.getElementById('reset-theme-btn')?.addEventListener('click', () => {
+            localStorage.removeItem(THEME_KEY);
+            applySiteTheme({ primary: '#0A0F1F', bg: '#F4F6FA', accent: '#D4B26F' });
+            showToast('Varsayılan renklere dönüldü!');
+        });
+
+        // Başlangıç
+        document.addEventListener('DOMContentLoaded', function() {
+            loadListings();
+            updateStats();
+            renderVitrin();
+            renderListings();
+            try {
+                const savedTheme = localStorage.getItem(THEME_KEY);
+                if (savedTheme) applySiteTheme(JSON.parse(savedTheme));
+            } catch (e) {}
+            checkAdminRoute();
+        });
+    </script>
+</body>
+</html>
