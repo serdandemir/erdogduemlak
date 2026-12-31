@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Erdoğdu Emlak | Prestijli Gayrimenkul & Danışmanlık</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- EmailJS Kütüphanesi -->
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #0A0F1F;
+      --bg-card: #11182C;
+      --accent: #D4B26F;
+      --accent-hover: #E5C889;
+      --text-main: #F8FAFC;
+      --text-muted: #94A3B8;
+    }
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      scroll-behavior: smooth;
+    }
+    .font-serif-title {
+      font-family: 'Playfair Display', serif;
+    }
+    .glass {
+      background: rgba(17, 24, 44, 0.72);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(212, 178, 111, 0.18);
+    }
+    .btn-gold {
+      background: linear-gradient(135deg, var(--accent) 0%, #B8934E 100%);
+      color: #0A0F1F;
+      font-weight: 600;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .btn-gold:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px -5px rgba(212, 178, 111, 0.4);
+    }
+    @keyframes floatOrb {
+      0%, 100% { transform: translateY(0px) scale(1); }
+      50% { transform: translateY(-20px) scale(1.05); }
+    }
+    .orb {
+      animation: floatOrb 8s ease-in-out infinite;
+    }
+    .card-hover {
+      transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+    .card-hover:hover {
+      transform: translateY(-6px);
+      border-color: rgba(212, 178, 111, 0.5);
+      box-shadow: 0 20px 30px -10px rgba(0, 0, 0, 0.5);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 glass border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      <a href="#home" class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-lg bg-[var(--accent)] flex items-center justify-center text-[#0A0F1F] font-bold text-xl font-serif-title">E</div>
+        <div>
+          <span class="font-serif-title text-xl tracking-wide text-white block leading-none">ERDOĞDU</span>
+          <span class="text-[10px] tracking-[0.25em] text-[var(--accent)] uppercase">Emlak & Yatırım</span>
+        </div>
+      </a>
+      <div class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-300">
+        <a href="#vitrin" class="hover:text-[var(--accent)] transition">Vitrin</a>
+        <a href="#ilanlar" class="hover:text-[var(--accent)] transition">Tüm İlanlar</a>
+        <a href="#iletisim" class="hover:text-[var(--accent)] transition">Değerleme & İletişim</a>
+      </div>
+      <div class="flex items-center gap-3">
+        <a href="#iletisim" class="px-5 py-2.5 rounded-lg text-xs btn-gold">
+          Teklif Al
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ANA SAYFA (MÜŞTERİ GÖRÜNÜMÜ) -->
+  <main id="public-view" class="pt-20">
+    <!-- HERO -->
+    <section id="home" class="relative min-h-[82vh] flex items-center overflow-hidden">
+      <div class="orb absolute -top-24 -left-24 w-96 h-96 rounded-full bg-[var(--accent)]/15 blur-3xl"></div>
+      <div class="orb absolute bottom-0 right-0 w-[30rem] h-[30rem] rounded-full bg-blue-500/10 blur-3xl" style="animation-delay: 2s;"></div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 relative z-10 grid lg:grid-cols-2 gap-12 items-center">
+        <div>
+          <span class="inline-block px-4 py-1.5 rounded-full text-xs tracking-widest uppercase border border-[var(--accent)]/40 text-[var(--accent)] bg-[var(--accent)]/10 mb-6">
+            Güvenilir Gayrimenkul Danışmanlığı
+          </span>
+          <h1 id="hero-title" class="font-serif-title text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight text-white mb-6">
+            Hayalinizdeki Yatırımı <span class="text-[var(--accent)]">Birlikte</span> Seçelim
+          </h1>
+          <p id="hero-subtitle" class="text-slate-300 text-lg leading-relaxed mb-8 max-w-xl">
+            Satılık ve kiralık konut, arsa, bağ-bahçe ve ticari gayrimenkullerde şeffaf, hızlı ve profesyonel hizmet.
+          </p>
+          <div class="flex flex-wrap gap-4">
+            <a href="#ilanlar" class="px-7 py-3.5 rounded-xl btn-gold text-sm flex items-center gap-2">
+              <i data-lucide="search" class="w-4 h-4"></i> İlanları İncele
+            </a>
+            <a href="#iletisim" class="px-7 py-3.5 rounded-xl glass text-white text-sm font-medium hover:border-[var(--accent)] transition flex items-center gap-2">
+              <i data-lucide="mail" class="w-4 h-4 text-[var(--accent)]"></i> Ücretsiz Değerleme
+            </a>
+          </div>
+          <div class="mt-12 grid grid-cols-3 gap-6 border-t border-white/10 pt-8">
+            <div>
+              <p id="stat-listings" class="text-2xl sm:text-3xl font-bold text-[var(--accent)]">35+</p>
+              <p class="text-xs text-slate-400 mt-1">Aktif Portföy</p>
+            </div>
+            <div>
+              <p class="text-2xl sm:text-3xl font-bold text-white">%100</p>
+              <p class="text-xs text-slate-400 mt-1">Şeffaf Süreç</p>
+            </div>
+            <div>
+              <p class="text-2xl sm:text-3xl font-bold text-white">7/24</p>
+              <p class="text-xs text-slate-400 mt-1">Hızlı İletişim</p>
+            </div>
+          </div>
+        </div>
+        <div class="relative hidden lg:block">
+          <div class="rounded-3xl overflow-hidden border border-[var(--accent)]/30 shadow-2xl">
+            <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1000&q=80" alt="Lüks Villa" class="w-full h-[460px] object-cover" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VİTRİN İLANLARI -->
+    <section id="vitrin" class="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-12 gap-4">
+        <div>
+          <span class="text-xs tracking-widest uppercase text-[var(--accent)]">Öne Çıkanlar</span>
+          <h2 class="font-serif-title text-3xl sm:text-4xl font-bold text-white mt-2">Vitrin İlanları</h2>
+        </div>
+      </div>
+      <div id="featured-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-7"></div>
+    </section>
+
+    <!-- TÜM İLANLAR -->
+    <section id="ilanlar" class="py-20 bg-black/20 border-y border-white/5">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-6">
+          <div>
+            <span class="text-xs tracking-widest uppercase text-[var(--accent)]">Geniş Portföy</span>
+            <h2 class="font-serif-title text-3xl sm:text-4xl font-bold text-white mt-2">Tüm İlanlar</h2>
+          </div>
+          <div class="flex flex-wrap gap-3">
+            <input id="search-input" type="text" placeholder="İlan, ilçe veya kategori ara..." class="px-4 py-2.5 rounded-xl bg-[var(--bg-card)] border border-white/10 text-sm text-white focus:outline-none focus:border-[var(--accent)] w-64" />
+            <select id="category-filter" class="px-4 py-2.5 rounded-xl bg-[var(--bg-card)] border border-white/10 text-sm text-white focus:outline-none focus:border-[var(--accent)]">
+              <option value="Tümü">Tüm Kategoriler</option>
+              <option value="Konut">Konut</option>
+              <option value="Arsa">Arsa</option>
+              <option value="Bağ & Bahçe">Bağ & Bahçe</option>
+              <option value="Ticari">Ticari</option>
+            </select>
+          </div>
+        </div>
+        <div id="all-listings-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-7"></div>
+      </div>
+    </section>
+
+    <!-- İLETİŞİM & DEĞERLEME FORMU (EMAILJS) -->
+    <section id="iletisim" class="py-24 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="glass rounded-3xl p-8 sm:p-12">
+        <div class="text-center mb-10">
+          <span class="text-xs tracking-widest uppercase text-[var(--accent)]">Otomatik E-Posta Bildirimi</span>
+          <h2 class="font-serif-title text-3xl sm:text-4xl font-bold text-white mt-2">Gayrimenkul Değerleme & İletişim</h2>
+          <p class="text-slate-400 text-sm mt-3">Formu doldurduğunuzda hem ekibimize hem de e-posta adresinize otomatik onay mesajı gönderilir.</p>
+        </div>
+
+        <form id="contact-form" class="space-y-5">
+          <div class="grid sm:grid-cols-2 gap-5">
+            <div>
+              <label class="block text-xs text-slate-300 mb-2">Ad Soyad *</label>
+              <input id="f-name" type="text" required placeholder="Adınız Soyadınız" class="w-full px-4 py-3 rounded-xl bg-[#0A0F1F] border border-white/10 text-white text-sm focus:outline-none focus:border-[var(--accent)]" />
+            </div>
+            <div>
+              <label class="block text-xs text-slate-300 mb-2">Telefon *</label>
+              <input id="f-phone" type="tel" required placeholder="05XX XXX XX XX" class="w-full px-4 py-3 rounded-xl bg-[#0A0F1F] border border-white/10 text-white text-sm focus:outline-none focus:border-[var(--accent)]" />
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs text-slate-300 mb-2">E-Posta Adresiniz *</label>
+            <input id="f-email" type="email" required placeholder="ornek@gmail.com" class="w-full px-4 py-3 rounded-xl bg-[#0A0F1F] border border-white/10 text-white text-sm focus:outline-none focus:border-[var(--accent)]" />
+          </div>
+          <div>
+            <label class="block text-xs text-slate-300 mb-2">Mesajınız / Gayrimenkul Detayı *</label>
+            <textarea id="f-message" rows="4" required placeholder="Satmak, kiralamak veya bilgi almak istediğiniz gayrimenkul hakkında kısa bilgi yazın..." class="w-full px-4 py-3 rounded-xl bg-[#0A0F1F] border border-white/10 text-white text-sm focus:outline-none focus:border-[var(--accent)]"></textarea>
+          </div>
+          <button id="f-submit" type="submit" class="w-full py-4 rounded-xl btn-gold text-sm tracking-wide flex items-center justify-center gap-2">
+            <i data-lucide="send" class="w-4 h-4"></i> Talebi Gönder
+          </button>
+          <div id="f-status" class="hidden text-center text-sm py-3 px-4 rounded-xl"></div>
+        </form>
+      </div>
+    </section>
+
+    <footer class="border-t border-white/10 py-8 text-center text-xs text-slate-400">
+      © 2026 Erdoğdu Emlak & Gayrimenkul Danışmanlığı. Tüm hakları saklıdır.
+    </footer>
+  </main>
+
+  <!-- GİZLİ ADMIN PANELİ (SADECE #admin YAZINCA AÇILIR) -->
+  <section id="admin-view" class="hidden min-h-screen pt-24 pb-16 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-wrap items-center justify-between gap-4 mb-8">
+      <div>
+        <h1 class="font-serif-title text-3xl font-bold text-white">Yönetim Paneli</h1>
+        <p class="text-slate-400 text-sm">İlanlarınızı ve site tasarımınızı canlı olarak yönetin.</p>
+      </div>
+      <a href="#home" class="px-4 py-2 rounded-lg glass text-xs text-white hover:border-[var(--accent)]">← Siteye Dön</a>
+    </div>
+
+    <div class="flex gap-3 mb-8 border-b border-white/10 pb-4">
+      <button onclick="switchAdminTab('listings')" id="tab-btn-listings" class="px-5 py-2.5 rounded-xl text-sm btn-gold">İlan Yönetimi</button>
+      <button onclick="switchAdminTab('theme')" id="tab-btn-theme" class="px-5 py-2.5 rounded-xl text-sm glass text-slate-300">Site Tasarımı & Ayarlar</button>
+    </div>
+
+    <!-- İLAN YÖNETİMİ -->
+    <div id="admin-tab-listings" class="space-y-8">
+      <div class="glass rounded-2xl p-6">
+        <h3 id="form-heading" class="text-lg font-semibold text-white mb-4">Yeni İlan Ekle</h3>
+        <form id="admin-listing-form" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <input type="hidden" id="edit-id" />
+          <input id="l-title" type="text" required placeholder="İlan Başlığı" class="px-4 py-2.5 rounded-xl bg-[#0A0F1F] border border-white/10 text-sm text-white" />
+          <input id="l-price" type="text" required placeholder="Fiyat (ör: 4.500.000 ₺)" class="px-4 py-2.5 rounded-xl bg-[#0A0F1F] border border-white/10 text-sm text-white" />
+          <input id="l-location" type="text" required placeholder="İlçe / Mahalle" class="px-4 py-2.5 rounded-xl bg-[#0A0F1F] border border-white/10 text-sm text-white" />
+          <select id="l-category" class="px-4 py-2.5 rounded-xl bg-[#0A0F1F] border border-white/10 text-sm text-white">
+            <option value="Konut">Konut</option>
+            <option value="Arsa">Arsa</option>
+            <option value="Bağ & Bahçe">Bağ & Bahçe</option>
+            <option value="Ticari">Ticari</option>
+          </select>
+          <input id="l-image" type="url" placeholder="Kapak Görsel URL (isteğe bağlı)" class="px-4 py-2.5 rounded-xl bg-[#0A0F1F] border border-white/10 text-sm text-white" />
+          <div class="flex gap-2">
+            <button type="submit" class="flex-1 py-2.5 rounded-xl btn-gold text-sm">Kaydet</button>
+            <button type="button" onclick="resetListingForm()" class="px-4 py-2.5 rounded-xl glass text-xs text-slate-300">İptal</button>
+          </div>
+        </form>
+      </div>
+      <div class="glass rounded-2xl p-6 overflow-x-auto">
+        <table class="w-full text-left text-sm">
+          <thead>
+            <tr class="text-slate-400 border-b border-white/10">
+              <th class="pb-3">Başlık</th>
+              <th class="pb-3">Kategori</th>
+              <th class="pb-3">Fiyat</th>
+              <th class="pb-3">Konum</th>
+              <th class="pb-3 text-right">İşlem</th>
+            </tr>
+          </thead>
+          <tbody id="admin-listings-table" class="divide-y divide-white/5"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- TASARIM & RENK AYARLARI -->
+    <div id="admin-tab-theme" class="hidden glass rounded-2xl p-6 space-y-6">
+      <h3 class="text-lg font-semibold text-white">Hazır Renk Temaları</h3>
+      <div class="flex flex-wrap gap-3">
+        <button onclick="applyTheme('#0A0F1F', '#11182C', '#D4B26F')" class="px-4 py-2 rounded-xl glass text-xs">Gece Laciverti & Şampanya</button>
+        <button onclick="applyTheme('#071A14', '#0D2920', '#D4AF37')" class="px-4 py-2 rounded-xl glass text-xs">Zümrüt Yeşili & Altın</button>
+        <button onclick="applyTheme('#121214', '#1E1E22', '#C98A5B')" class="px-4 py-2 rounded-xl glass text-xs">Antrasit & Bakır</button>
+        <button onclick="applyTheme('#081529', '#102342', '#94B8E8')" class="px-4 py-2 rounded-xl glass text-xs">Safir Mavi & Gümüş</button>
+      </div>
+      <div class="grid sm:grid-cols-3 gap-5 pt-4 border-t border-white/10">
+        <div>
+          <label class="block text-xs text-slate-300 mb-2">Ana Arka Plan Rengi</label>
+          <input id="c-bg" type="color" value="#0A0F1F" onchange="saveCustomTheme()" class="w-full h-11 rounded-lg cursor-pointer bg-transparent" />
+        </div>
+        <div>
+          <label class="block text-xs text-slate-300 mb-2">Kart Rengi</label>
+          <input id="c-card" type="color" value="#11182C" onchange="saveCustomTheme()" class="w-full h-11 rounded-lg cursor-pointer bg-transparent" />
+        </div>
+        <div>
+          <label class="block text-xs text-slate-300 mb-2">Vurgu (Altın) Rengi</label>
+          <input id="c-accent" type="color" value="#D4B26F" onchange="saveCustomTheme()" class="w-full h-11 rounded-lg cursor-pointer bg-transparent" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    // ============================================
+    // EMAILJS AYARLARI
+    // ============================================
+    const EMAILJS_PUBLIC_KEY = "xHhqFAv5kHIggvoO2";
+    const EMAILJS_SERVICE_ID = "service_jacslnd";
+    const ADMIN_TEMPLATE_ID = "template_59wq33t";   // Sana gelecek mail
+    const MUSTERI_TEMPLATE_ID = "template_a5ufszu"; // Müşteriye gidecek mail
+
+    if (window.emailjs) {
+      emailjs.init({ publicKey: EMAILJS_PUBLIC_KEY });
+    }
+
+    document.getElementById("contact-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById("f-submit");
+      const status = document.getElementById("f-status");
+      btn.disabled = true;
+      btn.innerText = "Gönderiliyor...";
+      status.classList.add("hidden");
+
+      const params = {
+        ad_soyad: document.getElementById("f-name").value.trim(),
+        telefon: document.getElementById("f-phone").value.trim(),
+        email: document.getElementById("f-email").value.trim(),
+        mesaj: document.getElementById("f-message").value.trim()
+      };
+
+      try {
+        await emailjs.send(EMAILJS_SERVICE_ID, ADMIN_TEMPLATE_ID, params);
+        await emailjs.send(EMAILJS_SERVICE_ID, MUSTERI_TEMPLATE_ID, params);
+        status.className = "text-center text-sm py-3 px-4 rounded-xl bg-emerald-500/20 text-emerald-300 border border-emerald-500/30";
+        status.innerText = "Talebiniz alındı! Hem size hem de ekibimize e-posta gönderildi.";
+        e.target.reset();
+      } catch (err) {
+        console.error("EmailJS Hatası:", err);
+        status.className = "text-center text-sm py-3 px-4 rounded-xl bg-red-500/20 text-red-300 border border-red-500/30";
+        status.innerText = "Mail gönderilirken bir hata oluştu. Lütfen tekrar deneyin.";
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = '<i data-lucide="send" class="w-4 h-4"></i> Talebi Gönder';
+        lucide.createIcons();
+      }
+    });
+
+    // ============================================
+    // İLAN VERİTABANI (LOCALSTORAGE)
+    // ============================================
+    const STORAGE_KEY = "erdogdu_emlak_listings_v2";
+    const THEME_KEY = "erdogdu_emlak_theme_v1";
+
+    const SAMPLE_IMAGES = {
+      "Konut": "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80",
+      "Arsa": "https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=800&q=80",
+      "Bağ & Bahçe": "https://images.unsplash.com/photo-1464226184884-fa280b87c399?auto=format&fit=crop&w=800&q=80",
+      "Ticari": "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=800&q=80"
+    };
+
+    const DEFAULT_LISTINGS = [
+      { id: 1, title: "Deniz Manzaralı 4+1 Müstakil Villa", category: "Konut", price: "12.500.000 ₺", location: "Şarköy, Merkez", featured: true, image: "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=800&q=80" },
+      { id: 2, title: "İmarlı Köşe Parsel Yatırımlık Arsa", category: "Arsa", price: "3.850.000 ₺", location: "Şarköy, Mürefte", featured: true, image: "https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=800&q=80" },
+      { id: 3, title: "Verimli Zeytinlik ve Bağ Evi", category: "Bağ & Bahçe", price: "5.200.000 ₺", location: "Şarköy, Hoşköy", featured: true, image: "https://images.unsplash.com/photo-1464226184884-fa280b87c399?auto=format&fit=crop&w=800&q=80" },
+      { id: 4, title: "Cadde Üzeri Kurumsal Kiracılı Dükkan", category: "Ticari", price: "8.900.000 ₺", location: "Şarköy, Sahil", featured: false, image: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=800&q=80" },
+      { id: 5, title: "Sıfır 2+1 Modern Daire", category: "Konut", price: "3.250.000 ₺", location: "Şarköy, Cumhuriyet", featured: false, image: "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=800&q=80" },
+      { id: 6, title: "Yola Cephe 2.500 m² Tarla", category: "Arsa", price: "2.100.000 ₺", location: "Şarköy, Kızılcaterzi", featured: false, image: "https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=800&q=80" }
+    ];
+
+    function getListings() {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      return saved ? JSON.parse(saved) : DEFAULT_LISTINGS;
+    }
+
+    function saveListings(list) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+      renderAll();
+    }
+
+    function createCard(item) {
+      return `
+        <div class="glass rounded-2xl overflow-hidden card-hover flex flex-col">
+          <div class="relative h-56 overflow-hidden">
+            <img src="${item.image || SAMPLE_IMAGES[item.category] || SAMPLE_IMAGES['Konut']}" alt="${item.title}" class="w-full h-full object-cover" />
+            <span class="absolute top-3 left-3 px-3 py-1 rounded-full text-[11px] font-semibold bg-[#0A0F1F]/80 text-[var(--accent)] border border-[var(--accent)]/40">${item.category}</span>
+          </div>
+          <div class="p-5 flex-1 flex flex-col justify-between">
+            <div>
+              <h3 class="text-white font-semibold text-lg leading-snug mb-2">${item.title}</h3>
+              <p class="text-slate-400 text-xs flex items-center gap-1.5 mb-4">
+                <i data-lucide="map-pin" class="w-3.5 h-3.5 text-[var(--accent)]"></i> ${item.location}
+              </p>
+            </div>
+            <div class="flex items-center justify-between pt-4 border-t border-white/10">
+              <span class="text-[var(--accent)] font-bold text-lg">${item.price}</span>
+              <a href="#iletisim" class="text-xs px-3.5 py-2 rounded-lg border border-white/15 hover:border-[var(--accent)] text-white transition">Bilgi Al</a>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderAll() {
+      const list = getListings();
+      document.getElementById("stat-listings").innerText = list.length + "+";
+
+      const featured = list.filter(i => i.featured).slice(0, 3);
+      document.getElementById("featured-grid").innerHTML = (featured.length ? featured : list.slice(0, 3)).map(createCard).join("");
+
+      const search = (document.getElementById("search-input").value || "").toLowerCase();
+      const cat = document.getElementById("category-filter").value;
+      const filtered = list.filter(i => {
+        const matchCat = cat === "Tümü" || i.category === cat;
+        const matchText = i.title.toLowerCase().includes(search) || i.location.toLowerCase().includes(search);
+        return matchCat && matchText;
+      });
+      document.getElementById("all-listings-grid").innerHTML = filtered.map(createCard).join("");
+
+      document.getElementById("admin-listings-table").innerHTML = list.map(i => `
+        <tr>
+          <td class="py-3 text-white font-medium">${i.title}</td>
+          <td class="py-3 text-slate-300">${i.category}</td>
+          <td class="py-3 text-[var(--accent)] font-semibold">${i.price}</td>
+          <td class="py-3 text-slate-400">${i.location}</td>
+          <td class="py-3 text-right space-x-2">
+            <button onclick="editListing(${i.id})" class="text-xs px-3 py-1 rounded bg-white/10 hover:bg-white/20 text-white">Düzenle</button>
+            <button onclick="deleteListing(${i.id})" class="text-xs px-3 py-1 rounded bg-red-500/20 hover:bg-red-500/40 text-red-300">Sil</button>
+          </td>
+        </tr>
+      `).join("");
+      lucide.createIcons();
+    }
+
+    document.getElementById("admin-listing-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const list = getListings();
+      const editId = document.getElementById("edit-id").value;
+      const itemData = {
+        id: editId ? Number(editId) : Date.now(),
+        title: document.getElementById("l-title").value.trim(),
+        price: document.getElementById("l-price").value.trim(),
+        location: document.getElementById("l-location").value.trim(),
+        category: document.getElementById("l-category").value,
+        image: document.getElementById("l-image").value.trim(),
+        featured: false
+      };
+      if (editId) {
+        const idx = list.findIndex(i => i.id === Number(editId));
+        if (idx > -1) list[idx] = { ...list[idx], ...itemData };
+      } else {
+        list.unshift(itemData);
+      }
+      saveListings(list);
+      resetListingForm();
+    });
+
+    function editListing(id) {
+      const item = getListings().find(i => i.id === id);
+      if (!item) return;
+      document.getElementById("edit-id").value = item.id;
+      document.getElementById("l-title").value = item.title;
+      document.getElementById("l-price").value = item.price;
+      document.getElementById("l-location").value = item.location;
+      document.getElementById("l-category").value = item.category;
+      document.getElementById("l-image").value = item.image || "";
+      document.getElementById("form-heading").innerText = "İlanı Düzenle";
+    }
+
+    function deleteListing(id) {
+      if (!confirm("Bu ilanı silmek istediğinize emin misiniz?")) return;
+      saveListings(getListings().filter(i => i.id !== id));
+    }
+
+    function resetListingForm() {
+      document.getElementById("admin-listing-form").reset();
+      document.getElementById("edit-id").value = "";
+      document.getElementById("form-heading").innerText = "Yeni İlan Ekle";
+    }
+
+    function switchAdminTab(tab) {
+      document.getElementById("admin-tab-listings").classList.toggle("hidden", tab !== "listings");
+      document.getElementById("admin-tab-theme").classList.toggle("hidden", tab !== "theme");
+      document.getElementById("tab-btn-listings").className = tab === "listings" ? "px-5 py-2.5 rounded-xl text-sm btn-gold" : "px-5 py-2.5 rounded-xl text-sm glass text-slate-300";
+      document.getElementById("tab-btn-theme").className = tab === "theme" ? "px-5 py-2.5 rounded-xl text-sm btn-gold" : "px-5 py-2.5 rounded-xl text-sm glass text-slate-300";
+    }
+
+    function applyTheme(bg, card, accent) {
+      document.documentElement.style.setProperty("--bg-dark", bg);
+      document.documentElement.style.setProperty("--bg-card", card);
+      document.documentElement.style.setProperty("--accent", accent);
+      document.getElementById("c-bg").value = bg;
+      document.getElementById("c-card").value = card;
+      document.getElementById("c-accent").value = accent;
+      localStorage.setItem(THEME_KEY, JSON.stringify({ bg, card, accent }));
+    }
+
+    function saveCustomTheme() {
+      applyTheme(
+        document.getElementById("c-bg").value,
+        document.getElementById("c-card").value,
+        document.getElementById("c-accent").value
+      );
+    }
+
+    // ROUTING (#admin)
+    function handleRoute() {
+      const isAdmin = window.location.hash === "#admin" || window.location.hash === "#/admin/";
+      document.getElementById("public-view").classList.toggle("hidden", isAdmin);
+      document.getElementById("admin-view").classList.toggle("hidden", !isAdmin);
+    }
+
+    document.getElementById("search-input").addEventListener("input", renderAll);
+    document.getElementById("category-filter").addEventListener("change", renderAll);
+    window.addEventListener("hashchange", handleRoute);
+
+    document.addEventListener("DOMContentLoaded", () => {
+      const savedTheme = localStorage.getItem(THEME_KEY);
+      if (savedTheme) {
+        const t = JSON.parse(savedTheme);
+        applyTheme(t.bg, t.card, t.accent);
+      }
+      renderAll();
+      handleRoute();
+    });
+  </script>
+</body>
+</html>
